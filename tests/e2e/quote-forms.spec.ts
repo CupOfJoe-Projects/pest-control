@@ -52,7 +52,21 @@ test.describe("contact page form", () => {
 });
 
 test.describe("homepage quote bar", () => {
-  test("sends pest, ZIP, and phone", async ({ page }) => {
+  test("sends pest, name, ZIP, and phone", async ({ page }) => {
+    const sent = await captureQuote(page);
+    await page.goto("/");
+    const form = page.locator("form", { has: page.locator("#starter-title") });
+    await form.getByText("Roaches", { exact: true }).click();
+    await form.locator("#starter-name").fill("Jane Smith");
+    await form.locator("#starter-zip").fill("33801");
+    await form.locator("#starter-phone").fill("8635550123");
+    await form.getByRole("button", { name: "Claim my free quote" }).click();
+
+    await expect(page.getByRole("status")).toBeVisible();
+    expect(sent[0]).toMatchObject({ pest: "Roaches", name: "Jane Smith", zip: "33801", source: "hero" });
+  });
+
+  test("asks for a name and sends nothing without one", async ({ page }) => {
     const sent = await captureQuote(page);
     await page.goto("/");
     const form = page.locator("form", { has: page.locator("#starter-title") });
@@ -60,9 +74,8 @@ test.describe("homepage quote bar", () => {
     await form.locator("#starter-zip").fill("33801");
     await form.locator("#starter-phone").fill("8635550123");
     await form.getByRole("button", { name: "Claim my free quote" }).click();
-
-    await expect(page.getByRole("status")).toBeVisible();
-    expect(sent[0]).toMatchObject({ pest: "Roaches", zip: "33801", source: "hero" });
+    await expect(form.getByText("Please enter your name.")).toBeVisible();
+    expect(sent).toHaveLength(0);
   });
 
   test("a coupon's Claim button tags the request with that service", async ({ page }) => {
@@ -75,6 +88,7 @@ test.describe("homepage quote bar", () => {
     const form = page.locator("form", { has: page.locator("#starter-title") });
     await expect(form.getByText("Coupon: Rat Control")).toBeVisible();
     await form.getByText("Rodents", { exact: true }).click();
+    await form.locator("#starter-name").fill("Jane Smith");
     await form.locator("#starter-zip").fill("33830");
     await form.locator("#starter-phone").fill("8635550123");
     await form.getByRole("button", { name: "Claim my free quote" }).click();

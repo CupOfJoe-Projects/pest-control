@@ -8,14 +8,14 @@ describe("quote form validation", () => {
     expect(quoteSchema.safeParse(full).success).toBe(true);
   });
 
-  it("accepts the homepage quote bar without a name", () => {
-    const r = quoteSchema.safeParse({ phone: "8635550123", pest: "Roaches", zip: "33801", source: "hero" });
+  it("accepts the homepage quote bar with a name", () => {
+    const r = quoteSchema.safeParse({ name: "Jane Smith", phone: "8635550123", pest: "Roaches", zip: "33801", source: "hero" });
     expect(r.success).toBe(true);
   });
 
-  it("requires a name on the contact form", () => {
-    const r = quoteSchema.safeParse({ ...full, name: "" });
-    expect(r.success).toBe(false);
+  it("requires a name on both forms, so it reaches the GHL contact", () => {
+    expect(quoteSchema.safeParse({ ...full, name: "" }).success).toBe(false);
+    expect(quoteSchema.safeParse({ phone: "8635550123", pest: "Roaches", zip: "33801", source: "hero" }).success).toBe(false);
   });
 
   it.each(["8635550123", "(863) 555-0123", "863.555.0123", "+1 863 555 0123", "18635550123"])(

@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 export const quoteSchema = z.object({
-  // The hero quote starter only asks for pest, ZIP, and phone.
-  name: z.string().trim().max(100).optional().default(""),
+  // Both forms ask for a name, so it reaches the GHL contact card.
+  name: z.string().trim().min(2, "Please enter your name.").max(100),
   phone: z
     .string()
     .trim()
@@ -23,11 +23,6 @@ export const quoteSchema = z.object({
   page: z.string().trim().max(200).optional().default(""),
   // Honeypot. Real people never see or fill this field.
   company: z.string().max(0).optional().default(""),
-}).superRefine((data, ctx) => {
-  // The full form asks for a name. The hero starter does not.
-  if (data.source === "form" && data.name.length < 2) {
-    ctx.addIssue({ code: "custom", path: ["name"], message: "Please enter your name." });
-  }
 });
 
 export type QuoteInput = z.infer<typeof quoteSchema>;
