@@ -60,10 +60,11 @@ export const mapsUrl = site.googleBusiness;
 // Demo guardrail
 // ---------------------------------------------------------------------------
 
-// TODO(launch): Set to false only after sample reviews are replaced with real
-// ones. While true: robots.txt disallows everything, every page is noindex,
-// the sitemap is empty, and the reviews wall shows a "Sample reviews" label.
-export const IS_DEMO = true;
+// Search engines may index only the production deployment (the site on
+// www.mcdonaldexterminators.com). Vercel preview builds, local dev, and test
+// builds are demos: robots.txt disallows everything, every page is noindex,
+// and the sitemap is empty, so preview links never show up in Google.
+export const IS_DEMO = process.env.VERCEL_ENV !== "production";
 
 // Google Analytics 4, loaded directly ("McDonald Exterminators" web stream, the same
 // property the old site used). null removes it.

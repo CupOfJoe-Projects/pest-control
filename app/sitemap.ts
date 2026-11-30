@@ -18,8 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services.map((s) => ({ path: `/services/${s.slug}`, priority: 0.8 })),
     ...areas.map((a) => ({ path: `/areas/${a.slug}`, priority: 0.7 })),
     ...pests.map((p) => ({ path: `/pests/${p.slug}`, priority: 0.6 })),
-    { path: "/privacy", priority: 0.2 },
-    { path: "/terms", priority: 0.2 },
+    // /privacy and /terms are left out on purpose: nothing to rank for.
   ];
   return paths.map(({ path, priority }) => ({
     url: `${site.url}${path}`,

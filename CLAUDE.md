@@ -20,7 +20,7 @@ Most requests come from **someone who is not a developer**: the business owner o
 3. **Copy style:** short and plain. No em dashes or en dashes, no hyphens in visible text (write "family owned", "same day", "one time"). Never "comprehensive", "cutting edge", "solutions", or "elevate".
 4. **Reviews are real and word for word** (`content/reviews.ts`). Never write or edit a review.
 5. **Secrets stay secret.** `.env.local` is gitignored; never commit it, print it, or paste a key into chat or code. The GoHighLevel key (`GHL_CONTACT_FORM_API_KEY`, scopes contacts.readonly + contacts.write) is read only on the server in `lib/ghl.ts`; never give it a `NEXT_PUBLIC_` prefix or reference it from a client component.
-6. **`IS_DEMO` in `content/site.ts` stays `true`** until the owner says the site is launching on the real domain. While it is true, search engines are told not to index the site.
+6. **Only production is indexed.** `IS_DEMO` in `content/site.ts` is true everywhere except the Vercel production deployment (`VERCEL_ENV` is `production`). Previews and local builds tell search engines to stay away; production allows them and lists every page in the sitemap. Do not hard code it.
 
 ## How a change goes live
 
@@ -114,4 +114,4 @@ Browser test failures save a trace: `npx playwright show-trace test-results/<tes
 
 ## Open items
 
-The owner's open questions are tracked under "Confirm with owner" in `README.md` and as `TODO(owner)` comments in the code. Planned next: SEO blog posts under the press page (`/press/<slug>`), the switch to the real domain (then `IS_DEMO = false`), and real photos in place of the AI demo images.
+The owner's open questions are tracked under "Confirm with owner" in `README.md` and as `TODO(owner)` comments in the code. Planned next: SEO blog posts under the press page (`/press/<slug>`) and real photos in place of the AI demo images.

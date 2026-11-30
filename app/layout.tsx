@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   description: `Family owned pest control in Polk County, Florida since ${site.foundingYear}. Call ${site.phone} for a free quote.`,
   applicationName: site.name,
   formatDetection: { telephone: false },
-  // Demo: keep every page out of search results until IS_DEMO is false.
+  // Preview and local builds: keep every page out of search results.
   ...(IS_DEMO && { robots: { index: false, follow: false } }),
 };
 

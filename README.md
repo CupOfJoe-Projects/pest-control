@@ -55,7 +55,7 @@ All copy lives in typed files under `/content`. There is no CMS.
 | `content/faq.ts` | FAQ answers, also published as `FAQPage` JSON-LD |
 | `lib/images.ts` | Image slots. Each renders a placeholder until its file is imported |
 
-Pages for every service, pest, and area are generated from these files with `generateStaticParams`. Add an entry and the page and links appear automatically (and the sitemap entry, once `IS_DEMO` is off).
+Pages for every service, pest, and area are generated from these files with `generateStaticParams`. Add an entry and the page and links appear automatically (and the sitemap entry on production).
 
 **Copy rules:** short and plain, no em dashes, no hyphens in visible copy (write "family owned", "same day"), no "comprehensive", "cutting edge", "solutions", or "elevate".
 
@@ -65,7 +65,7 @@ Pages for every service, pest, and area are generated from these files with `gen
 | --- | --- | --- |
 | `SHOW_TERMITES` | `true` | Shows the termite service and termite pest page everywhere |
 | `SHOW_OFFER` | `true` | Shows the intro offer bar and offer callouts |
-| `IS_DEMO` | `true` | **Demo guardrail.** robots.txt disallows everything, every page is `noindex, nofollow`, the sitemap is empty. Set to `false` at launch |
+| `IS_DEMO` | `VERCEL_ENV !== "production"` | **Preview guardrail.** True on previews and local builds: robots.txt disallows everything, every page is `noindex, nofollow`, the sitemap is empty. False on production, so Google indexes www.mcdonaldexterminators.com |
 | `GOOGLE_RATING` | `{ 5.0, 204 }` (real, checked Nov 20, 2026) | Rating shown in the hero, trust wall, and JSON-LD. Set to `null` to hide it everywhere |
 | `SECOND_RATING` | `null` (hidden) | Second rating badge on the trust wall. `null` hides it |
 | `SHOW_PRICING` | `true` | Shows the price line ("Free estimate") on the plan cards |
@@ -164,7 +164,7 @@ First time on a new computer: `npm install` sets up the hooks, and `npx playwrig
 
 ## Checks run before handoff
 
-- Lighthouse mobile on the live Vercel site (V2): Performance 95 to 97, Accessibility 100, Best Practices 100. SEO shows 69 only because `IS_DEMO` sets `noindex`; it was 100 before the flag and returns when it is turned off
+- Lighthouse mobile on the live Vercel site (V2): Performance 95 to 97, Accessibility 100, Best Practices 100. SEO showed 69 only because of the `noindex` demo guardrail, which production no longer has
 - No horizontal scroll at 375px and 768px
 - Hero quote starter and full quote form: client validation, server validation, honeypot, success state, plan preselect from the plan cards
 - All 40 pages crawled from the homepage, 0 broken internal links, every `<img>` has alt text
@@ -178,7 +178,7 @@ Every item below is marked with a `TODO(owner)` comment in the code.
 - [x] Termite service offered (`SHOW_TERMITES`, from the old site)
 - [ ] Current intro offer (`SHOW_OFFER`, `OFFER`)
 - [x] Real reviews from the Google Business Profile (`content/reviews.ts`)
-- [ ] Set `IS_DEMO` to `false` at launch
+- [x] Let search engines index production (November 2026)
 - [ ] Which second review platform they use, and its real rating (`SECOND_RATING`)
 - [ ] Original files for the affiliation logos (BusinessRate, FPMA, NPMA, Lakeland Chamber, BNI), pulled from the old site at web resolution (`content/affiliations.ts`)
 - [x] Guarantee wording (from the old site)

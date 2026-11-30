@@ -48,15 +48,41 @@ describe("robots and sitemap", () => {
     }
   });
 
+  it("only let search engines in on the production deployment", async () => {
+    vi.resetModules();
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect((await import("@/content/site")).IS_DEMO).toBe(true);
+    vi.resetModules();
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect((await import("@/content/site")).IS_DEMO).toBe(false);
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("allow everything on the live site and point to the sitemap", async () => {
+    vi.resetModules();
+    vi.doMock("@/content/site", async (orig) => ({ ...(await orig<object>()), IS_DEMO: false }));
+    const { default: liveRobots } = await import("@/app/robots");
+    expect(liveRobots()).toEqual({ rules: { userAgent: "*", allow: "/" }, sitemap: `${site.url}/sitemap.xml` });
+    vi.doUnmock("@/content/site");
+  });
+
   it("list every public page once the site is live", async () => {
     vi.resetModules();
     vi.doMock("@/content/site", async (orig) => ({ ...(await orig<object>()), IS_DEMO: false }));
     const { default: liveSitemap } = await import("@/app/sitemap");
+    const { services } = await import("@/content/services");
+    const { pests } = await import("@/content/pests");
     const urls = liveSitemap().map((e) => e.url.replace(site.url, ""));
     for (const path of ["", "/pricing", "/contact", "/about", "/press", "/areas", "/pests", "/services"]) {
       expect(urls).toContain(path);
     }
     for (const a of areas) expect(urls).toContain(`/areas/${a.slug}`);
+    for (const s of services) expect(urls).toContain(`/services/${s.slug}`);
+    for (const p of pests) expect(urls).toContain(`/pests/${p.slug}`);
+    expect(urls).not.toContain("/privacy");
+    expect(urls).not.toContain("/terms");
+    expect(new Set(urls).size, "no page listed twice").toBe(urls.length);
     vi.doUnmock("@/content/site");
   });
 });
