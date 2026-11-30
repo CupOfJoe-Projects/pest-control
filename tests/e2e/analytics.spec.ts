@@ -108,7 +108,8 @@ test.describe("lead events", () => {
     await panel.getByRole("article", { name: "Rat Control", exact: true }).getByRole("link", { name: /Claim This Coupon/ }).click();
     const form = page.locator("form", { has: page.locator("#starter-title") });
     await form.getByText("Rodents", { exact: true }).click();
-    await form.locator("#starter-name").fill("Jane Smith");
+    await form.locator("#starter-firstName").fill("Jane");
+    await form.locator("#starter-lastName").fill("Smith");
     await form.locator("#starter-zip").fill("33830");
     await form.locator("#starter-phone").fill("8635550123");
     await form.getByRole("button", { name: "Claim my free quote" }).click();

@@ -16,11 +16,11 @@ import { track } from "@/lib/analytics";
 
 const CHIPS = ["Roaches", "Ants", "Rodents", "Mosquitoes", "Spiders", "Termites", "Not sure"];
 
-type Errors = Partial<Record<"pest" | "name" | "zip" | "phone" | "form", string>>;
+type Errors = Partial<Record<"pest" | "firstName" | "lastName" | "zip" | "phone" | "form", string>>;
 
 /**
- * Quote starter bar under the hero: pest chips, name, ZIP, phone, button. One row on
- * desktop, stacked on phones. Plan cards preselect a plan through PLAN_EVENT.
+ * Quote starter bar under the hero: pest chips, then first name, last name, ZIP,
+ * phone, and button. The fields are one row on desktop, two per row on phones. Plan cards preselect a plan through PLAN_EVENT.
  * Posts to the same /api/quote handler as the full form.
  */
 export function QuoteStarter({ phone }: { phone: string }) {
@@ -62,7 +62,8 @@ export function QuoteStarter({ phone }: { phone: string }) {
     const fd = new FormData(event.currentTarget);
     const data = {
       pest,
-      name: String(fd.get("name") ?? "").trim(),
+      firstName: String(fd.get("firstName") ?? "").trim(),
+      lastName: String(fd.get("lastName") ?? "").trim(),
       zip: String(fd.get("zip") ?? "").trim(),
       phone: String(fd.get("phone") ?? "").trim(),
       company: String(fd.get("company") ?? ""),
@@ -74,7 +75,8 @@ export function QuoteStarter({ phone }: { phone: string }) {
 
     const next: Errors = {};
     if (!pest) next.pest = "Pick what you are seeing, or Not sure.";
-    if (data.name.length < 2) next.name = "Please enter your name.";
+    if (!data.firstName) next.firstName = "Please enter your first name.";
+    if (!data.lastName) next.lastName = "Please enter your last name.";
     const zipMessage = zipError(data.zip);
     if (zipMessage) next.zip = zipMessage;
     const phoneMessage = phoneError(data.phone);
@@ -129,7 +131,7 @@ export function QuoteStarter({ phone }: { phone: string }) {
         )}
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-6">
+      <div className="mt-4 grid gap-4">
         <fieldset aria-describedby={errors.pest ? "starter-pest-error" : undefined}>
           <legend className="text-sm font-semibold text-muted-ink">What are you dealing with?</legend>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -167,26 +169,47 @@ export function QuoteStarter({ phone }: { phone: string }) {
           )}
         </fieldset>
 
-        <fieldset className="grid gap-3 sm:grid-cols-[1fr_7rem_1fr] lg:grid-cols-[10rem_6.5rem_10rem_auto]">
+        <fieldset className="grid grid-cols-2 gap-3 lg:grid-cols-[1fr_1fr_7rem_1fr_auto]">
           <legend className="sr-only">Where should we call you?</legend>
           <div>
-            <label htmlFor="starter-name" className="text-sm font-semibold text-muted-ink">
-              Name
+            <label htmlFor="starter-firstName" className="text-sm font-semibold text-muted-ink">
+              First name
             </label>
             <Input
-              id="starter-name"
-              name="name"
-              data-field="name"
-              autoComplete="name"
-              maxLength={100}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "starter-name-error" : undefined}
-              onChange={() => clear("name")}
+              id="starter-firstName"
+              name="firstName"
+              data-field="firstName"
+              autoComplete="given-name"
+              maxLength={50}
+              aria-invalid={Boolean(errors.firstName)}
+              aria-describedby={errors.firstName ? "starter-firstName-error" : undefined}
+              onChange={() => clear("firstName")}
               className="mt-2 h-12 bg-white px-3.5 text-base md:text-base"
             />
-            {errors.name && (
-              <p id="starter-name-error" className="mt-1.5 text-sm font-medium text-destructive">
-                {errors.name}
+            {errors.firstName && (
+              <p id="starter-firstName-error" className="mt-1.5 text-sm font-medium text-destructive">
+                {errors.firstName}
+              </p>
+            )}
+          </div>
+          <div>
+            <label htmlFor="starter-lastName" className="text-sm font-semibold text-muted-ink">
+              Last name
+            </label>
+            <Input
+              id="starter-lastName"
+              name="lastName"
+              data-field="lastName"
+              autoComplete="family-name"
+              maxLength={50}
+              aria-invalid={Boolean(errors.lastName)}
+              aria-describedby={errors.lastName ? "starter-lastName-error" : undefined}
+              onChange={() => clear("lastName")}
+              className="mt-2 h-12 bg-white px-3.5 text-base md:text-base"
+            />
+            {errors.lastName && (
+              <p id="starter-lastName-error" className="mt-1.5 text-sm font-medium text-destructive">
+                {errors.lastName}
               </p>
             )}
           </div>
@@ -239,7 +262,7 @@ export function QuoteStarter({ phone }: { phone: string }) {
               </p>
             )}
           </div>
-          <div className="flex items-end sm:col-span-3 lg:col-span-1">
+          <div className="col-span-2 flex items-end lg:col-span-1">
             <Button
               type="submit"
               variant="cta"

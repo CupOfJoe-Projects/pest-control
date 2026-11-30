@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { quoteSchema } from "@/lib/quote-schema";
 
-const full = { name: "Jane Smith", phone: "(863) 555-0123", pest: "Ants", zip: "33830", source: "form" };
+const full = { firstName: "Jane", lastName: "Smith", phone: "(863) 555-0123", pest: "Ants", zip: "33830", source: "form" };
 
 describe("quote form validation", () => {
   it("accepts a complete contact form", () => {
@@ -9,13 +9,19 @@ describe("quote form validation", () => {
   });
 
   it("accepts the homepage quote bar with a name", () => {
-    const r = quoteSchema.safeParse({ name: "Jane Smith", phone: "8635550123", pest: "Roaches", zip: "33801", source: "hero" });
+    const r = quoteSchema.safeParse({ firstName: "Jane", lastName: "Smith", phone: "8635550123", pest: "Roaches", zip: "33801", source: "hero" });
     expect(r.success).toBe(true);
   });
 
-  it("requires a name on both forms, so it reaches the GHL contact", () => {
-    expect(quoteSchema.safeParse({ ...full, name: "" }).success).toBe(false);
+  it("requires a first and last name on both forms, so they reach the GHL contact", () => {
+    expect(quoteSchema.safeParse({ ...full, firstName: "" }).success).toBe(false);
+    expect(quoteSchema.safeParse({ ...full, lastName: " " }).success).toBe(false);
     expect(quoteSchema.safeParse({ phone: "8635550123", pest: "Roaches", zip: "33801", source: "hero" }).success).toBe(false);
+  });
+
+  it("splits a single name from a page loaded before the change", () => {
+    const r = quoteSchema.safeParse({ name: "Jane Ann Smith", phone: "8635550123", pest: "Ants", zip: "33830" });
+    expect(r.success && [r.data.firstName, r.data.lastName]).toEqual(["Jane", "Ann Smith"]);
   });
 
   it.each(["8635550123", "(863) 555-0123", "863.555.0123", "+1 863 555 0123", "18635550123"])(

@@ -19,7 +19,8 @@ test.describe("contact page form", () => {
   test("sends a complete request and thanks the visitor", async ({ page }) => {
     const sent = await captureQuote(page);
     await page.goto("/contact");
-    await page.getByLabel("Name").fill("Jane Smith");
+    await page.getByLabel("First name").fill("Jane");
+    await page.getByLabel("Last name").fill("Smith");
     await page.getByLabel(/phone/i).first().fill("863-555-0123");
     await page.getByLabel(/zip/i).first().fill("33830");
     await page.getByLabel("What pest are you seeing?").selectOption("Ants");
@@ -27,21 +28,23 @@ test.describe("contact page form", () => {
 
     await expect(page.getByRole("status")).toContainText("Thanks, Jane!");
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ name: "Jane Smith", zip: "33830", pest: "Ants", source: "form", page: "/contact" });
+    expect(sent[0]).toMatchObject({ firstName: "Jane", lastName: "Smith", zip: "33830", pest: "Ants", source: "form", page: "/contact" });
   });
 
   test("shows errors and sends nothing when fields are missing", async ({ page }) => {
     const sent = await captureQuote(page);
     await page.goto("/contact");
     await page.getByRole("button", { name: "Claim my free quote" }).last().click();
-    await expect(page.getByText("Please enter your name.")).toBeVisible();
+    await expect(page.getByText("Please enter your first name.")).toBeVisible();
+    await expect(page.getByText("Please enter your last name.")).toBeVisible();
     expect(sent).toHaveLength(0);
   });
 
   test("asks the visitor to call if the lead cannot be saved", async ({ page }) => {
     await captureQuote(page, { status: 502, body: { ok: false } });
     await page.goto("/contact");
-    await page.getByLabel("Name").fill("Jane Smith");
+    await page.getByLabel("First name").fill("Jane");
+    await page.getByLabel("Last name").fill("Smith");
     await page.getByLabel(/phone/i).first().fill("863-555-0123");
     await page.getByLabel(/zip/i).first().fill("33830");
     await page.getByLabel("What pest are you seeing?").selectOption("Ants");
@@ -57,16 +60,17 @@ test.describe("homepage quote bar", () => {
     await page.goto("/");
     const form = page.locator("form", { has: page.locator("#starter-title") });
     await form.getByText("Roaches", { exact: true }).click();
-    await form.locator("#starter-name").fill("Jane Smith");
+    await form.locator("#starter-firstName").fill("Jane");
+    await form.locator("#starter-lastName").fill("Smith");
     await form.locator("#starter-zip").fill("33801");
     await form.locator("#starter-phone").fill("8635550123");
     await form.getByRole("button", { name: "Claim my free quote" }).click();
 
     await expect(page.getByRole("status")).toBeVisible();
-    expect(sent[0]).toMatchObject({ pest: "Roaches", name: "Jane Smith", zip: "33801", source: "hero" });
+    expect(sent[0]).toMatchObject({ pest: "Roaches", firstName: "Jane", lastName: "Smith", zip: "33801", source: "hero" });
   });
 
-  test("asks for a name and sends nothing without one", async ({ page }) => {
+  test("asks for a first and last name and sends nothing without them", async ({ page }) => {
     const sent = await captureQuote(page);
     await page.goto("/");
     const form = page.locator("form", { has: page.locator("#starter-title") });
@@ -74,7 +78,8 @@ test.describe("homepage quote bar", () => {
     await form.locator("#starter-zip").fill("33801");
     await form.locator("#starter-phone").fill("8635550123");
     await form.getByRole("button", { name: "Claim my free quote" }).click();
-    await expect(form.getByText("Please enter your name.")).toBeVisible();
+    await expect(form.getByText("Please enter your first name.")).toBeVisible();
+    await expect(form.getByText("Please enter your last name.")).toBeVisible();
     expect(sent).toHaveLength(0);
   });
 
@@ -88,7 +93,8 @@ test.describe("homepage quote bar", () => {
     const form = page.locator("form", { has: page.locator("#starter-title") });
     await expect(form.getByText("Coupon: Rat Control")).toBeVisible();
     await form.getByText("Rodents", { exact: true }).click();
-    await form.locator("#starter-name").fill("Jane Smith");
+    await form.locator("#starter-firstName").fill("Jane");
+    await form.locator("#starter-lastName").fill("Smith");
     await form.locator("#starter-zip").fill("33830");
     await form.locator("#starter-phone").fill("8635550123");
     await form.getByRole("button", { name: "Claim my free quote" }).click();

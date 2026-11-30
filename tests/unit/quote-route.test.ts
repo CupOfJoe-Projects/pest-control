@@ -11,7 +11,8 @@ const post = (body: unknown) =>
   );
 
 const valid = {
-  name: "Jane Smith",
+  firstName: "Jane",
+  lastName: "Smith",
   phone: "8635550123",
   pest: "Ants",
   zip: "33830",
@@ -44,7 +45,7 @@ describe("POST /api/quote", () => {
     const res = await post({ phone: "12", pest: "", zip: "x", source: "form" });
     expect(res.status).toBe(400);
     const body = await res.json();
-    expect(Object.keys(body.fieldErrors)).toEqual(expect.arrayContaining(["phone", "pest", "zip", "name"]));
+    expect(Object.keys(body.fieldErrors)).toEqual(expect.arrayContaining(["phone", "pest", "zip", "firstName", "lastName"]));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -73,8 +74,10 @@ describe("POST /api/quote", () => {
     expect(bodyFor("/tags").tags).toEqual(
       expect.arrayContaining(["website lead", "website: quote form", "coupon: rat control"]),
     );
+    const contact = bodyFor("/contacts/upsert");
+    expect([contact.firstName, contact.lastName]).toEqual(["Jane", "Smith"]);
     const note: string = bodyFor("/notes").body;
-    expect(note).toMatch(/^Name: \S+/m); // Kept in the note, since a returning contact's saved name is not changed.
+    expect(note).toMatch(/^Name: Jane Smith$/m); // Kept in the note, since a returning contact's saved name is not changed.
     expect(note).toContain("Pest: Ants");
     expect(note).toContain("Coupon: Rat Control");
     expect(note).toContain("Page: /pests/rats");

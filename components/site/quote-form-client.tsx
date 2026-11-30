@@ -17,14 +17,15 @@ import { SERVICE_EVENT } from "@/components/site/price-action";
 import { TextUsLink } from "@/components/site/text-us-link";
 
 type Option = { value: string; label: string };
-type Errors = Partial<Record<"name" | "phone" | "pest" | "zip" | "message" | "form", string>>;
+type Errors = Partial<Record<"firstName" | "lastName" | "phone" | "pest" | "zip" | "message" | "form", string>>;
 type Status = "idle" | "submitting" | "success";
 
 const fieldClass = "h-12 bg-white px-3.5 text-base md:text-base";
 
 function validate(data: Record<string, string>): Errors {
   const errors: Errors = {};
-  if (data.name.trim().length < 2) errors.name = "Please enter your name.";
+  if (!data.firstName.trim()) errors.firstName = "Please enter your first name.";
+  if (!data.lastName.trim()) errors.lastName = "Please enter your last name.";
   const phone = phoneError(data.phone);
   if (phone) errors.phone = phone;
   if (!data.pest) errors.pest = "Please pick a pest, or choose Not sure.";
@@ -88,7 +89,8 @@ export function QuoteFormClient({
     event.preventDefault();
     const fd = new FormData(event.currentTarget);
     const data = {
-      name: String(fd.get("name") ?? ""),
+      firstName: String(fd.get("firstName") ?? ""),
+      lastName: String(fd.get("lastName") ?? ""),
       phone: String(fd.get("phone") ?? ""),
       pest,
       zip: String(fd.get("zip") ?? ""),
@@ -125,7 +127,7 @@ export function QuoteFormClient({
         return;
       }
       track("generate_lead", { form: "quote form", pest: data.pest, service: data.service });
-      setFirstName(data.name.trim().split(/\s+/)[0]);
+      setFirstName(data.firstName.trim());
       setStatus("success");
     } catch {
       setErrors({ form: "We could not send that. Please check your connection or call us." });
@@ -172,21 +174,39 @@ export function QuoteFormClient({
         </p>
       )}
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="grid gap-2 sm:col-span-2">
-          <Label htmlFor="quote-name" className="text-base font-semibold">
-            Name
+        <div className="grid gap-2">
+          <Label htmlFor="quote-firstName" className="text-base font-semibold">
+            First name
           </Label>
           <Input
-            id="quote-name"
-            name="name"
-            data-field="name"
-            autoComplete="name"
+            id="quote-firstName"
+            name="firstName"
+            data-field="firstName"
+            autoComplete="given-name"
+            maxLength={50}
             required
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={describedBy("name")}
+            aria-invalid={Boolean(errors.firstName)}
+            aria-describedby={describedBy("firstName")}
             className={fieldClass}
           />
-          {errorText("name")}
+          {errorText("firstName")}
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="quote-lastName" className="text-base font-semibold">
+            Last name
+          </Label>
+          <Input
+            id="quote-lastName"
+            name="lastName"
+            data-field="lastName"
+            autoComplete="family-name"
+            maxLength={50}
+            required
+            aria-invalid={Boolean(errors.lastName)}
+            aria-describedby={describedBy("lastName")}
+            className={fieldClass}
+          />
+          {errorText("lastName")}
         </div>
         <div className="grid gap-2">
           <Label htmlFor="quote-phone" className="text-base font-semibold">

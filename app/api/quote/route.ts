@@ -21,12 +21,11 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, fieldErrors }, { status: 400 });
   }
 
-  const { name, phone, pest, zip, message, plan, service, source, page } = result.data;
-  const [firstName, ...rest] = name.trim().split(/\s+/);
+  const { firstName, lastName, phone, pest, zip, message, plan, service, source, page } = result.data;
   const lead = {
-    name,
-    firstName: firstName ?? "",
-    lastName: rest.join(" "),
+    name: `${firstName} ${lastName}`,
+    firstName,
+    lastName,
     phone,
     pest,
     zip,
@@ -50,7 +49,7 @@ export async function POST(request: Request) {
 
   const note = [
     `Website quote request (${lead.source})`,
-    `Name: ${name.trim()}`,
+    `Name: ${lead.name}`,
     `Phone: ${phone}`,
     `Pest: ${pest}`,
     service && `Coupon: ${service}`,
