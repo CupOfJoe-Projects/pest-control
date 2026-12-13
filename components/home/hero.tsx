@@ -145,15 +145,17 @@ export function Hero() {
           {/* Phones: absolutely placed over the top of the photo. Wider screens: in flow. */}
           <div className="absolute inset-x-0 top-0 px-4 pt-6 sm:px-6 md:static md:p-0">
             <p className="eyebrow text-cream/90">Family owned in Polk County since 1959</p>
+            {/* The page's one h1 names the towns for search. Sized to fit 3 lines on a 375px phone. */}
             <h1
               id="hero-title"
-              className="mt-3 text-[3rem] leading-[0.95] font-extrabold drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] md:mt-5 md:text-[4.5rem] lg:text-[5.5rem]"
+              className="mt-3 text-[1.85rem] leading-[1.05] font-extrabold drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] md:mt-5 md:text-[2.25rem] lg:text-[2.5rem]"
             >
-              {/* Brand tagline. */}
-              Keep Florida
-              <br />
-              <span className="text-orange">outside.</span>
+              Pest Control in Lakeland, Bartow &amp; Polk County, FL
             </h1>
+            {/* Brand tagline, styled like the old headline. A <p>, not a heading. */}
+            <p className="mt-2 font-heading text-[2.5rem] leading-[0.95] font-extrabold tracking-[-0.03em] drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)] md:mt-3 md:text-[3.5rem] lg:text-[4rem]">
+              Keep Florida <span className="text-orange">outside.</span>
+            </p>
           </div>
           {BEST_OF_AWARD && (
             <p className="mb-4 flex items-center gap-3 md:mt-6 md:mb-0">

@@ -9,15 +9,14 @@ export function pageTitle(topic: string) {
 }
 
 export function pageMetadata({
-  topic,
   description,
   path,
-}: {
-  topic: string;
+  ...name
+}: ({ topic: string } | { /** The whole title, skipping the pattern. Homepage only. */ fullTitle: string }) & {
   description: string;
   path: string;
 }): Metadata {
-  const title = pageTitle(topic);
+  const title = "fullTitle" in name ? name.fullTitle : pageTitle(name.topic);
   return {
     title: { absolute: title },
     description,

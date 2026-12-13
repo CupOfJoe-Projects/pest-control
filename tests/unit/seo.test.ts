@@ -14,6 +14,13 @@ describe("page metadata", () => {
     expect(m.openGraph).toMatchObject({ url: "/pests/ants", siteName: site.name });
     expect(pageTitle("X")).toContain(site.name);
   });
+
+  it("uses a whole title as is, for the homepage", () => {
+    const m = pageMetadata({ fullTitle: "Whole Title", description: "D.", path: "/" });
+    expect(m.title).toEqual({ absolute: "Whole Title" });
+    expect(m.openGraph).toMatchObject({ title: "Whole Title", description: "D." });
+    expect(m.twitter).toMatchObject({ title: "Whole Title", description: "D." });
+  });
 });
 
 describe("LocalBusiness structured data", () => {

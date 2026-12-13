@@ -80,3 +80,19 @@ test("old site URLs redirect to the new pages", async ({ request }) => {
   expect([301, 308]).toContain(res.status());
   expect(res.headers().location).toContain("/areas/lakeland");
 });
+
+test("homepage names the main towns in its title, description, and one h1", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  const title = "Pest Control in Lakeland, Bartow &amp; Winter Haven FL | McDonald Exterminators";
+  expect(html).toContain(`<title>${title}</title>`);
+  expect(html).toContain(`<meta property="og:title" content="${title}"/>`);
+  expect(html).toContain(`<meta name="twitter:title" content="${title}"/>`);
+  expect(html).toContain(
+    '<meta name="description" content="Family owned pest control in Lakeland, Bartow, Winter Haven and all of Polk County since 1959. No contracts. Same day service. Call 863-533-1294."/>',
+  );
+  expect(html.match(/<h1[\s>][\s\S]*?<\/h1>/g)).toEqual([
+    expect.stringContaining("Pest Control in Lakeland, Bartow &amp; Polk County, FL"),
+  ]);
+  // The brand tagline stays, but not as a heading.
+  expect(html).toMatch(/<p[^>]*>Keep Florida <span class="text-orange">outside\.<\/span><\/p>/);
+});

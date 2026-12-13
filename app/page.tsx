@@ -14,9 +14,10 @@ import { Faq } from "@/components/site/faq";
 import { JsonLd, localBusinessJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  topic: "Family Owned Pest Control Since 1959",
+  // Names the main towns, so the homepage can rank for "pest control Lakeland" and similar.
+  fullTitle: "Pest Control in Lakeland, Bartow & Winter Haven FL | McDonald Exterminators",
   description:
-    "Local, family owned pest control in Polk County since 1959. Ants, roaches, rodents, mosquitoes, and more. Call 863-533-1294 for a free quote.",
+    "Family owned pest control in Lakeland, Bartow, Winter Haven and all of Polk County since 1959. No contracts. Same day service. Call 863-533-1294.",
   path: "/",
 });
 
