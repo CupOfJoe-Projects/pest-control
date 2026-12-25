@@ -87,6 +87,17 @@ export default function LakelandRodentPage() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-lg text-ink">
+          Read more about{" "}
+          <Link href="/pests/rats" className="font-semibold text-green underline underline-offset-4">
+            rats
+          </Link>{" "}
+          and{" "}
+          <Link href="/pests/mice" className="font-semibold text-green underline underline-offset-4">
+            mice
+          </Link>
+          .
+        </p>
       </Section>
 
       <Section labelledBy="entry-title">
@@ -113,7 +124,7 @@ export default function LakelandRodentPage() {
       </Section>
 
       <Section labelledBy="steps-title" className="bg-white">
-        <SectionHeading id="steps-title" title="How we handle it" />
+        <SectionHeading id="steps-title" title="How we get rid of rats and mice" />
         <ol className="mt-8 grid gap-6 md:grid-cols-3">
           {rodentSteps.map((s, i) => (
             <li key={s.title}>
@@ -137,7 +148,7 @@ export default function LakelandRodentPage() {
             <PriceActionButton action={ratPrice.action} service={ratPrice.name} className="mt-4" />
           </div>
           <div>
-            <SectionHeading id="price-title" title="What it costs" />
+            <SectionHeading id="price-title" title="What rat control costs" />
             <div className="mt-5 max-w-2xl space-y-4 text-lg text-ink/85">
               <p>
                 Rat control starts at {ratPrice.headline.amount} for homes up to 3,000 square feet, and mice are covered

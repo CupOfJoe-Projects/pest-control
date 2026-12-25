@@ -26,6 +26,9 @@ export const LAKELAND_RODENT_PATH = "/areas/lakeland/rodent-control";
 // /areas/lakeland
 // ---------------------------------------------------------------------------
 
+/** The Google listing for /areas/lakeland. Leads with prices, since most competitors do not show any. */
+export const lakelandDescription = `Local exterminator serving Lakeland since 1959. Pest control from ${price("quarterly").headline.amount}, rat control from ${price("rat").headline.amount}. Call before 2 PM for same day service. 863-533-1294.`;
+
 export type LocalService = {
   name: string;
   icon: IconName;
@@ -39,7 +42,7 @@ export const lakelandServices: LocalService[] = [
   {
     name: "Rats and mice",
     icon: "rat",
-    text: "Noise over the bedroom ceiling after dark is usually roof rats. We look for the way in, set traps and bait, and come back to check. Mice get the same careful look, mostly around the kitchen and garage.",
+    text: "Noise over the bedroom ceiling after dark is usually roof rats. We find the way in, set traps and bait, and come back to check.",
     prices: [price("rat")],
     links: [{ label: "Rodent control in Lakeland", href: LAKELAND_RODENT_PATH }],
   },
@@ -48,7 +51,7 @@ export const lakelandServices: LocalService[] = [
         {
           name: "Termites",
           icon: "termite" as const,
-          text: "Wings on the windowsill in spring are worth a phone call. We check the house for mud tubes and damaged wood and show you what we find. If you need treatment, we use a bait system and come back every year to inspect it.",
+          text: "Wings on the windowsill in spring are worth a phone call. We check for mud tubes and damaged wood and show you what we find.",
           prices: [price("termite")],
           links: [{ label: "Termite control", href: "/services/termite-control" }],
         },
@@ -57,63 +60,63 @@ export const lakelandServices: LocalService[] = [
   {
     name: "Roaches",
     icon: "cockroach",
-    text: "A big palmetto bug in the bathroom probably wandered in from the yard. Small tan roaches in the kitchen are German roaches, and those live with you. Each kind gets its own treatment, and the German roach price includes two follow ups.",
+    text: "A big palmetto bug in the bathroom probably wandered in from the yard. Small tan ones in the kitchen are German roaches, and that treatment includes two follow ups.",
     prices: [price("german-roach"), price("quarterly")],
     links: [{ label: "Roach control", href: "/pests/cockroaches" }],
   },
   {
     name: "Ants and fire ants",
     icon: "ant",
-    text: "Sugar ants on the counter are part of our regular pest service. Fire ants are a yard job. We measure the area with you first, so you know the total before we treat a single mound.",
+    text: "Sugar ants on the counter are part of our regular pest service. Fire ants are a yard job, priced by the size of the area.",
     prices: [price("quarterly"), price("fire-ant")],
     links: [{ label: "Ant control", href: "/pests/ants" }],
   },
   {
     name: "Mosquitoes",
     icon: "mosquito",
-    text: "Mosquitoes sit out the heat in shrubs and shade, so that is where we treat. We also walk the yard for standing water. A plant saucer is plenty for them to breed in.",
+    text: "They sit out the heat in shrubs and shade, so that is where we treat. We also walk the yard for standing water.",
     prices: [price("mosquito")],
     links: [{ label: "Mosquito control", href: "/services/mosquito-control" }],
   },
   {
     name: "Fleas",
     icon: "flea",
-    text: "Tell us where the dog sleeps and where you are getting bitten. We treat those spots and skip the ones that do not need it. Ask your vet about treating your pets at the same time.",
+    text: "Tell us where the dog sleeps and where you are getting bitten. We treat those spots and skip the ones that do not need it.",
     prices: [price("flea")],
     links: [{ label: "Flea control", href: "/pests/fleas" }],
   },
   {
     name: "Spiders",
     icon: "spider",
-    text: "Most spiders on the porch are there for the bugs around the light. We take down webs we can reach under the eaves and treat for what the spiders are eating. If you think you have a widow, leave it alone and call.",
+    text: "Most spiders on the porch are there for the bugs around the light. If you think you have a widow, leave it alone and call.",
     prices: [price("quarterly")],
     links: [{ label: "Spider control", href: "/pests/spiders" }],
   },
   {
     name: "Gophers",
     icon: "gopher",
-    text: "Fan shaped piles of loose dirt across the lawn mean a gopher is feeding underneath. You pay once, and we cover the active areas on your property for a full year.",
+    text: "Fan shaped piles of loose dirt mean a gopher is feeding underneath. You pay once and the active areas are covered for a full year.",
     prices: [price("gopher")],
     links: [{ label: "Gopher control", href: "/pests/gophers" }],
   },
   {
     name: "Bats",
     icon: "bat",
-    text: "Florida protects bats, and there are times of year they cannot be moved out. Do not seal the hole while they are inside. We will come look for free and tell you what the law allows right now.",
+    text: "Florida protects bats, so do not seal the hole while they are inside. We will come look for free and tell you what the law allows right now.",
     prices: [price("bat")],
     links: [{ label: "Bat control", href: "/pests/bats" }],
   },
   {
     name: "Bees and yellow jackets",
     icon: "bug",
-    text: "Watch where they fly in and out, but do it from a distance. A nest in a bush is a simpler job than one inside a wall. We confirm your price once we see how to reach it.",
+    text: "Watch where they fly in and out, from a distance. We confirm your price once we see how to reach the nest.",
     prices: [price("bee"), price("yellow-jacket")],
     links: [{ label: "Bees, wasps, and other bugs", href: "/pests/specialty-bugs" }],
   },
   {
     name: "Commercial and rental property",
     icon: "building",
-    text: "We treat restaurants, offices, shops, and warehouses, and we can come before or after you open. For rentals we handle regular service, move outs, and tenant calls. You get a written report for every visit.",
+    text: "We work around your hours, and we handle move outs and tenant calls for rentals. You get a written report for every visit.",
     prices: [price("commercial")],
     links: [
       { label: "Commercial pest control", href: "/services/commercial-services" },
@@ -126,20 +129,23 @@ export const lakelandHomes = [
   {
     title: "Older homes",
     text: [
-      "Think of the bungalows around Lake Morton and the streets close to downtown. These houses have had decades to settle, and every gap that opened along the way is a door for something.",
-      "This is where we tend to see roof rats overhead and roaches in the walls. The rats come across from the big trees. The roaches go where it is dark and damp.",
+      "The bungalows around Lake Morton and close to downtown have had decades to settle, and every gap is a way in.",
+      "This is where we tend to see roof rats overhead and roaches in the walls. Check for limbs resting on the roof and gaps where the pipes go in.",
     ],
-    checks: ["Limbs resting on the roof", "Gaps where pipes and wires go in", "Attic vents with torn screens", "Damp wood under sinks and porches"],
   },
   {
     title: "Newer builds",
     text: [
       "In the neighborhoods off the Polk Parkway, the house may be tight but the ground around it was just torn up. Fire ants move into fresh sod fast.",
-      "When the lot next door gets cleared, whatever lived there needs a new place. That is when mice and roaches show up in a garage that never had them before.",
+      "When the lot next door gets cleared, whatever lived there needs a new place. That is when mice and roaches show up in the garage. Check the rubber seal under the door.",
     ],
-    checks: ["Mounds in new sod after a rain", "The rubber seal under the garage door", "Gaps around the AC line", "Construction debris left near the house"],
   },
 ];
+
+/** The short price list. The rest are on the cards above it and on /pricing. */
+export const lakelandPrices = ["quarterly", "one-time", "rat", "mosquito", "termite"]
+  .map(price)
+  .filter((p) => SHOW_TERMITES || p.id !== "termite");
 
 export const lakelandFaqs = [
   {
@@ -171,8 +177,8 @@ export const lakelandFaqs = [
 export const ratPrice = price("rat");
 
 export const rodentIntro = [
-  "You are lying in bed and something is running across the ceiling. It stops, scratches for a while, then takes off again. In this part of Florida, a roof rat is a good bet.",
-  "We are family owned, and we have served Lakeland since 1959. We will find how they are getting in, get them out, and tell you what it costs before we start.",
+  "You are lying in bed and something is running across the ceiling. It stops, scratches, then takes off again. Around here, a roof rat is a good bet.",
+  "We are family owned, and we have served Lakeland since 1959. You will know the price before we start.",
 ];
 
 export const rodentSigns = [
@@ -180,9 +186,7 @@ export const rodentSigns = [
   "Droppings the size of a raisin in the attic or garage, which points to rats",
   "Droppings the size of a grain of rice in a drawer or pantry, which points to mice",
   "Dark, greasy smudges along beams and walls where they travel",
-  "Tooth marks on wood, wires, or food boxes",
   "Oranges hollowed out while they are still on the tree",
-  "Shredded paper or fabric tucked into a corner",
 ];
 
 export const rodentKinds = [
@@ -214,7 +218,7 @@ export const rodentEntry = [
   },
   {
     title: "Tree limbs",
-    text: "A limb touching the roof is a bridge. Cut it back and they have to find another way up.",
+    text: "A limb touching the roof is a bridge. Cut it back.",
   },
   {
     title: "Fallen palm fruit",

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function LakelandRodentLink({ className }: { className?: string }) {
   return (
     <p className={cn("text-lg text-ink", className)}>
-      We have a page just for{" "}
+      Live nearby? Here is how we do{" "}
       <Link href={LAKELAND_RODENT_PATH} className="font-semibold text-green underline underline-offset-4">
         rodent control in Lakeland
       </Link>

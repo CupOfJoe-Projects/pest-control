@@ -4,6 +4,7 @@ import { pricesForPest } from "@/content/pricing";
 /** The part of a coupon label that changes what the price covers. */
 export function scope(label: string) {
   if (label === "First service") return " for the first service";
+  if (label === "Consultation") return " consultation";
   if (label === "A full year") return " for a full year";
   return label.startsWith("Per ") ? ` ${label.toLowerCase()}` : "";
 }

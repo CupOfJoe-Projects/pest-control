@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Icon } from "@/components/icons";
 import { AreaMap } from "@/components/site/area-map";
-import { CheckList } from "@/components/site/check-list";
 import { Faq } from "@/components/site/faq";
 import { PageHeader } from "@/components/site/page-header";
 import { PriceTable } from "@/components/site/price-table";
@@ -10,23 +9,24 @@ import { QuoteSection } from "@/components/site/quote-form";
 import { ReviewStrip } from "@/components/site/review-strip";
 import { Section, SectionHeading } from "@/components/site/section";
 import { getArea } from "@/content/areas";
-import { lakelandFaqs, lakelandHomes, lakelandServices } from "@/content/lakeland";
-import { priceItems } from "@/content/pricing";
+import { lakelandDescription, lakelandFaqs, lakelandHomes, lakelandPrices, lakelandServices } from "@/content/lakeland";
 import { scope } from "@/lib/pest-costs";
 import { JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const area = getArea("lakeland")!;
 const topic = "Pest Control in Lakeland, FL";
-const description =
-  "Family owned pest control for Lakeland homes and businesses since 1959. Rats, roaches, ants, termites, and more. Call before 2 PM for same day service. 863-533-1294.";
+const description = lakelandDescription;
 const path = "/areas/lakeland";
+
+// Every price on the page, once each, for the structured data.
+const shownPrices = [...new Set([...lakelandPrices, ...lakelandServices.flatMap((s) => s.prices)])];
 
 export const metadata = pageMetadata({ topic, description, path });
 
 export default function LakelandPage() {
   return (
     <>
-      <JsonLd data={serviceJsonLd({ name: topic, description, path, area: "Lakeland, FL", prices: priceItems })} />
+      <JsonLd data={serviceJsonLd({ name: topic, description, path, area: "Lakeland, FL", prices: shownPrices })} />
       <PageHeader
         crumbs={[{ label: "Service Areas", href: "/areas" }, { label: area.name }]}
         eyebrow={area.blurb}
@@ -46,7 +46,7 @@ export default function LakelandPage() {
       />
 
       <Section labelledBy="local-services-title">
-        <SectionHeading id="local-services-title" title="What we treat in Lakeland" />
+        <SectionHeading id="local-services-title" title="Lakeland exterminator services" />
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {lakelandServices.map((s) => (
             <li key={s.name} className="flex flex-col rounded-lg border border-line bg-white p-6 md:last:odd:col-span-2">
@@ -99,8 +99,6 @@ export default function LakelandPage() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <p className="mt-6 font-semibold text-ink">Worth checking</p>
-              <CheckList items={h.checks} icon={Search} className="mt-3" iconClassName="text-orange" />
             </div>
           ))}
         </div>
@@ -109,13 +107,13 @@ export default function LakelandPage() {
       <Section labelledBy="prices-title">
         <SectionHeading
           id="prices-title"
-          title="What it costs"
-          intro="These are one time prices with no monthly fees. For quarterly service, it is the price of the first visit. A big house or yard can cost more, and we tell you the number before any work begins."
+          title="What pest control costs in Lakeland"
+          intro="One time prices, no monthly fees. Quarterly is the price of the first visit. A bigger house or yard can cost more, and you will know before we start."
         />
-        <PriceTable items={priceItems} className="mt-8 bg-white" />
+        <PriceTable items={lakelandPrices} className="mt-8 bg-white" />
         <p className="mt-5">
           <Link href="/pricing" className="font-semibold text-green underline underline-offset-4">
-            What each price includes
+            See every price and what it includes
           </Link>
         </p>
       </Section>

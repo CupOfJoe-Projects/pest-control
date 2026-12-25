@@ -18,7 +18,7 @@ export const areas: Area[] = [
     blurb: "We have served Lakeland since 1959.",
     intro: [
       "Our shop is in Bartow, and we have been taking care of Lakeland homes since we opened in 1959. We are still family owned.",
-      "Tell us what you are seeing and a real person will talk it through with you. Call before 2 PM and we can come out the same day.",
+      "Tell us what you are seeing and a real person will talk it through with you. Call before 2 PM and an exterminator can be there the same day.",
     ],
     pests: ["rats", "cockroaches", "ants", "mosquitoes"],
     coords: [28.0395, -81.9498],

@@ -195,7 +195,7 @@ export const priceGroups: PriceGroup[] = [
         qualifier: rodentSize,
         description: "Bugs, rats, and mice handled in one visit. Sealing the holes is a separate quote.",
         action: { kind: "quote", label: "Claim This Coupon" },
-        pests: ["rats", "mice"],
+        // No pest pages on purpose: rats and mice show the Rat Control coupon, so the rodent pages do not all repeat each other.
         services: ["rodent-control", "homeowner-services"],
         price: 299,
       },
