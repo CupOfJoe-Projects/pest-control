@@ -55,6 +55,7 @@ All copy and business data is in typed files under `content/`. There is no CMS. 
 | Edit a town page or add a town | `content/areas.ts`. `pests` must use slugs that exist in `content/pests.ts`; `coords` is latitude, longitude. |
 | Edit a pest or service page | `content/pests.ts` (signs, prevention, when to call), `content/pest-details.ts` (search title, photos, stats, kinds, treatment steps, questions, sources), `content/services.ts`. A new pest needs an entry in both pest files. Every stat needs a source on the same entry. The "how much does it cost" question is written from the coupons by `lib/pest-costs.ts`. |
 | Add or change a team member | `content/team.ts` (photos in `public/images/team/`) |
+| Turn the holiday snow on or off | `SHOW_SNOW` in `content/site.ts` (how it looks: `components/site/snow.tsx`) |
 | Change the top menu | `mainNav` in `content/site.ts` |
 | Google Analytics, Google Ads, or other tracking tags | In `content/site.ts`: `GA_MEASUREMENT_ID` (Analytics), `GOOGLE_ADS_ID` and `GOOGLE_ADS_LEAD_CONVERSION` (Ads, loaded together with Analytics in `components/site/google-tags.tsx`), `META_PIXEL_ID` (Meta/Facebook Pixel, `components/site/meta-pixel.tsx`), and `GTM_ID` (Tag Manager, for other tags). Never add an Analytics or Ads tag inside Tag Manager too, or everything counts twice. |
 | Redirect an old URL | `redirects()` in `next.config.ts` |

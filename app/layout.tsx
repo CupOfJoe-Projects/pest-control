@@ -9,7 +9,8 @@ import { ChatWidget } from "@/components/site/chat-widget";
 import { LeadTracking } from "@/components/site/lead-tracking";
 import { MetaPixel } from "@/components/site/meta-pixel";
 import { GoogleTagManager } from "@next/third-parties/google";
-import { GTM_ID, IS_DEMO, site } from "@/content/site";
+import { Snow } from "@/components/site/snow";
+import { GTM_ID, IS_DEMO, SHOW_SNOW, site } from "@/content/site";
 import { GoogleTags } from "@/components/site/google-tags";
 import "./globals.css";
 
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileActionBar />
         <RevealObserver />
+        {SHOW_SNOW && <Snow />}
         <ChatWidget />
         <LeadTracking />
         <MetaPixel />

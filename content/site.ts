@@ -99,6 +99,10 @@ export const SHOW_TERMITES = true;
 // content/services.ts, and remove the bed bug redirects in next.config.ts.
 export const SHOW_BED_BUGS: boolean = false;
 
+// Light snow drifting over every page, for the holidays. true turns it on, false
+// turns it off. How it looks and moves is set in components/site/snow.tsx.
+export const SHOW_SNOW: boolean = true;
+
 // The intro offer. Edit it here only: the coupon, quote forms, plan cards, and
 // every call to action read from this. Swap it for seasonal offers, or set
 // SHOW_OFFER to false to hide it everywhere.
