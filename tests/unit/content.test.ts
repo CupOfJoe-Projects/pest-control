@@ -6,6 +6,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { areas } from "@/content/areas";
+import * as lakeland from "@/content/lakeland";
 import { pests } from "@/content/pests";
 import { pestDetails } from "@/content/pest-details";
 import { costFaq } from "@/lib/pest-costs";
@@ -122,7 +123,7 @@ describe("copy style", () => {
     if (value && typeof value === "object") return Object.values(value).flatMap(sentences);
     return [];
   }
-  const copy = sentences([pests, pestDetails, services, priceGroups, PRICE_NOTE, faqs, areas, pests.map(costFaq)]);
+  const copy = sentences([pests, pestDetails, services, priceGroups, PRICE_NOTE, faqs, areas, { ...lakeland }, pests.map(costFaq)]);
 
   it("has no dashes or hyphenated words (phone numbers are fine)", () => {
     const bad = copy.filter((s) => /[–—]|[a-z]-[a-z]| - /i.test(s));
@@ -138,6 +139,17 @@ describe("bed bugs (not offered right now)", () => {
   it.skipIf(SHOW_BED_BUGS)("are not mentioned anywhere on the site", () => {
     const shown = pests.map((p) => [p, pestDetails[p.slug]]);
     expect(JSON.stringify([shown, services, priceGroups, faqs, areas, pressItems])).not.toMatch(/bed.?bug/i);
+  });
+});
+
+describe("Lakeland pages", () => {
+  it("leave out pests the owner does not want mentioned", () => {
+    expect(JSON.stringify({ ...lakeland })).not.toMatch(/bed.?bug|raccoon|squirrel/i);
+  });
+
+  it("have the number of questions asked for", () => {
+    expect(lakeland.lakelandFaqs).toHaveLength(5);
+    expect(lakeland.rodentFaqs).toHaveLength(6);
   });
 });
 

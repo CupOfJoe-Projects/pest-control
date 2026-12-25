@@ -47,6 +47,11 @@ const nextConfig: NextConfig = {
       "/medulla-pest-control-1": "/areas/medulla",
       "/eagle-lake-exterminator": "/areas/eagle-lake",
       "/auburndale": "/areas/auburndale",
+      "/pestcontrolservices": "/services",
+      "/PestControl": "/services",
+      "/termites": "/services/termite-control",
+      "/buglibrary": "/pests",
+      "/service-areas": "/areas",
     };
     return [
       ...Object.entries(old).map(([source, destination]) => ({ source, destination, permanent: true })),

@@ -1,7 +1,7 @@
 /** Every link on the site that points to another page on the site must work. */
 import { expect, test } from "@playwright/test";
 
-const START = ["/", "/pricing", "/about", "/press", "/contact", "/services", "/pests", "/areas"];
+const START = ["/", "/pricing", "/about", "/press", "/contact", "/services", "/pests", "/areas", "/areas/lakeland", "/areas/lakeland/rodent-control"];
 
 test("internal links all resolve", async ({ request }) => {
   test.setTimeout(120_000);

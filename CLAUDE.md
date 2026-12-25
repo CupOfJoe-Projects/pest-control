@@ -53,6 +53,7 @@ All copy and business data is in typed files under `content/`. There is no CMS. 
 | Add or edit an FAQ | `content/faq.ts` (site wide) or the `faqs` on a coupon in `content/pricing.ts` |
 | Add a press feature or award | `content/press.ts`. Newest first. Put the image in `public/images/` and import it at the top of the file. |
 | Edit a town page or add a town | `content/areas.ts`. `pests` must use slugs that exist in `content/pests.ts`; `coords` is latitude, longitude. |
+| Edit either Lakeland page, or add a finished rodent job in Lakeland | `content/lakeland.ts` (opening paragraphs of the main one: `content/areas.ts`). The jobs section on `/areas/lakeland/rodent-control` stays hidden until `lakelandRodentJobs` has a real job in it. Lakeland does not use the shared town template: its pages are in `app/areas/lakeland/`. |
 | Edit a pest or service page | `content/pests.ts` (signs, prevention, when to call), `content/pest-details.ts` (search title, photos, stats, kinds, treatment steps, questions, sources), `content/services.ts`. A new pest needs an entry in both pest files. Every stat needs a source on the same entry. The "how much does it cost" question is written from the coupons by `lib/pest-costs.ts`. |
 | Add or change a team member | `content/team.ts` (photos in `public/images/team/`) |
 | Turn the holiday snow on or off | `SHOW_SNOW` in `content/site.ts` (how it looks: `components/site/snow.tsx`) |

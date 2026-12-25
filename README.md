@@ -46,6 +46,7 @@ All copy lives in typed files under `/content`. There is no CMS.
 | `content/services.ts` | Service pages: name, short line, description, bullets, icon, pests covered |
 | `content/pests.ts` | Pest pages, short part: signs, why they show up in Florida, prevention tips, when to call |
 | `content/pest-details.ts` | Pest pages, long part: search title and description, photos, stats, kinds, treatment steps, questions, sources. Every number must come from a listed source |
+| `content/lakeland.ts` | Copy for `/areas/lakeland` and `/areas/lakeland/rodent-control`, plus the list of real Lakeland rodent jobs (empty, so hidden) |
 | `content/areas.ts` | City pages: blurb, local intro (written differently per city), common pests, map coordinates |
 | `content/reviews.ts` | Reviews for the trust wall marquee. Real 5 star Google reviews, word for word |
 | `content/pricing.ts` | Coupons: one time prices, question dropdowns, and which pest and service pages show each one. Homepage coupon tabs and `/pricing` |

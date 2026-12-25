@@ -1,0 +1,128 @@
+import Link from "next/link";
+import { ArrowRight, Search } from "lucide-react";
+import { Icon } from "@/components/icons";
+import { AreaMap } from "@/components/site/area-map";
+import { CheckList } from "@/components/site/check-list";
+import { Faq } from "@/components/site/faq";
+import { PageHeader } from "@/components/site/page-header";
+import { PriceTable } from "@/components/site/price-table";
+import { QuoteSection } from "@/components/site/quote-form";
+import { ReviewStrip } from "@/components/site/review-strip";
+import { Section, SectionHeading } from "@/components/site/section";
+import { getArea } from "@/content/areas";
+import { lakelandFaqs, lakelandHomes, lakelandServices } from "@/content/lakeland";
+import { priceItems } from "@/content/pricing";
+import { scope } from "@/lib/pest-costs";
+import { JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
+
+const area = getArea("lakeland")!;
+const topic = "Pest Control in Lakeland, FL";
+const description =
+  "Family owned pest control that started in Lakeland in 1959. Rats, roaches, ants, termites, and more. Same day service if you call before 2 PM. 863-533-1294.";
+const path = "/areas/lakeland";
+
+export const metadata = pageMetadata({ topic, description, path });
+
+export default function LakelandPage() {
+  return (
+    <>
+      <JsonLd data={serviceJsonLd({ name: topic, description, path, area: "Lakeland, FL", prices: priceItems })} />
+      <PageHeader
+        crumbs={[{ label: "Service Areas", href: "/areas" }, { label: area.name }]}
+        eyebrow={area.blurb}
+        title={topic}
+        intro={
+          <div className="space-y-4">
+            {area.intro.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        }
+        aside={
+          <div className="rounded-lg border border-line bg-white p-3">
+            <AreaMap activeSlug={area.slug} />
+          </div>
+        }
+      />
+
+      <Section labelledBy="local-services-title">
+        <SectionHeading id="local-services-title" title="What we treat in Lakeland" />
+        <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          {lakelandServices.map((s) => (
+            <li key={s.name} className="flex flex-col rounded-lg border border-line bg-white p-6 md:last:odd:col-span-2">
+              <div className="flex items-center gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-green text-cream">
+                  <Icon name={s.icon} className="size-6" />
+                </span>
+                <h3 className="text-2xl font-extrabold text-ink">{s.name}</h3>
+              </div>
+              <p className="mt-4 text-lg text-ink/85">{s.text}</p>
+              <ul className="mt-4 mb-5 space-y-1">
+                {s.prices.map((item) => (
+                  <li key={item.id} className="flex flex-wrap items-baseline gap-x-2">
+                    <span className="font-heading text-xl font-extrabold text-green tabular-nums">
+                      {item.headline.prefix && `${item.headline.prefix} `}
+                      {item.headline.amount}
+                    </span>
+                    <span className="text-muted-ink">
+                      {item.name}
+                      {scope(item.headline.label)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2">
+                {s.links.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="inline-flex min-h-11 items-center gap-1 font-semibold text-green underline underline-offset-4"
+                  >
+                    {l.label}
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section labelledBy="homes-title" className="bg-white">
+        <SectionHeading id="homes-title" title="Common pest problems in Lakeland homes" intro="What we find depends a lot on when the house was built." />
+        <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-16">
+          {lakelandHomes.map((h) => (
+            <div key={h.title}>
+              <h3 className="text-3xl font-extrabold text-ink">{h.title}</h3>
+              <div className="mt-4 space-y-4 text-lg text-ink/85">
+                {h.text.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <p className="mt-6 font-semibold text-ink">Worth checking</p>
+              <CheckList items={h.checks} icon={Search} className="mt-3" iconClassName="text-orange" />
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section labelledBy="prices-title">
+        <SectionHeading
+          id="prices-title"
+          title="What it costs"
+          intro="These are one time prices with no monthly fees. For quarterly service, it is the price of the first visit. A big house or yard can cost more, and we tell you the number before any work begins."
+        />
+        <PriceTable items={priceItems} className="mt-8 bg-white" />
+        <p className="mt-5">
+          <Link href="/pricing" className="font-semibold text-green underline underline-offset-4">
+            What each price includes
+          </Link>
+        </p>
+      </Section>
+
+      <ReviewStrip match={["Lakeland"]} />
+      <Faq title="Lakeland questions" items={lakelandFaqs} />
+      <QuoteSection />
+    </>
+  );
+}

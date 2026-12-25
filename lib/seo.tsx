@@ -42,6 +42,16 @@ export function pageMetadata({
   };
 }
 
+/** The Bartow office. The only address we have, so it is the one on every page. */
+const officeAddress = {
+  "@type": "PostalAddress",
+  streetAddress: site.address.street,
+  addressLocality: site.address.city,
+  addressRegion: site.address.state,
+  postalCode: site.address.zip,
+  addressCountry: "US",
+};
+
 export function localBusinessJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -64,14 +74,7 @@ export function localBusinessJsonLd() {
       opens: "08:00",
       closes: "18:00",
     },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.city,
-      addressRegion: site.address.state,
-      postalCode: site.address.zip,
-      addressCountry: "US",
-    },
+    address: officeAddress,
     areaServed: [
       ...areas.map((a) => ({ "@type": "City", name: `${a.name}, FL` })),
       { "@type": "AdministrativeArea", name: "Polk County, FL" },
@@ -130,7 +133,7 @@ export function serviceJsonLd({
     url: `${site.url}${path}`,
     ...(image && { image: `${site.url}${image}` }),
     areaServed: area,
-    provider: { "@type": "LocalBusiness", "@id": `${site.url}/#business`, name: site.name, telephone: "+1-863-533-1294" },
+    provider: { "@type": "LocalBusiness", "@id": `${site.url}/#business`, name: site.name, telephone: "+1-863-533-1294", address: officeAddress },
     ...(prices.length > 0 && {
       offers: prices.map((p) => ({
         "@type": "Offer",

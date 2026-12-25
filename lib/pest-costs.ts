@@ -2,7 +2,7 @@ import type { Pest } from "@/content/pests";
 import { pricesForPest } from "@/content/pricing";
 
 /** The part of a coupon label that changes what the price covers. */
-function scope(label: string) {
+export function scope(label: string) {
   if (label === "First service") return " for the first service";
   if (label === "A full year") return " for a full year";
   return label.startsWith("Per ") ? ` ${label.toLowerCase()}` : "";

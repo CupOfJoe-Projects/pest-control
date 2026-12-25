@@ -17,8 +17,8 @@ export const areas: Area[] = [
     name: "Lakeland",
     blurb: "Where it all started in 1959.",
     intro: [
-      "McDonald Exterminators got its start in Lakeland in 1959, and we have been treating homes here ever since. From the old bungalows around Lake Morton to the newer neighborhoods off the Polk Parkway, we know these streets.",
-      "Older homes near downtown tend to see roof rats and roaches in the walls. Newer builds on the edges of town get fire ants and pests pushed out by fresh construction.",
+      "McDonald Exterminators started in Lakeland in 1959. We are still family owned, and we have been treating homes here ever since.",
+      "Tell us what you are seeing and a real person will talk it through with you. Call before 2 PM and we can come out the same day.",
     ],
     pests: ["rats", "cockroaches", "ants", "mosquitoes"],
     coords: [28.0395, -81.9498],

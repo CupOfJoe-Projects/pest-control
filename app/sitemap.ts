@@ -3,6 +3,7 @@ import { IS_DEMO, site } from "@/content/site";
 import { services } from "@/content/services";
 import { pests } from "@/content/pests";
 import { areas } from "@/content/areas";
+import { LAKELAND_RODENT_PATH } from "@/content/lakeland";
 import { pestDetails } from "@/content/pest-details";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.8 },
     ...services.map((s) => ({ path: `/services/${s.slug}`, priority: 0.8 })),
     ...areas.map((a) => ({ path: `/areas/${a.slug}`, priority: 0.7 })),
+    { path: LAKELAND_RODENT_PATH, priority: 0.8 },
     ...pests.map((p) => ({
       path: `/pests/${p.slug}`,
       priority: 0.8,

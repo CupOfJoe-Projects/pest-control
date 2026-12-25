@@ -89,6 +89,7 @@ describe("robots and sitemap", () => {
     for (const a of areas) expect(urls).toContain(`/areas/${a.slug}`);
     for (const s of services) expect(urls).toContain(`/services/${s.slug}`);
     for (const p of pests) expect(urls).toContain(`/pests/${p.slug}`);
+    expect(urls).toContain("/areas/lakeland/rodent-control");
     expect(urls).not.toContain("/privacy");
     expect(urls).not.toContain("/terms");
     expect(new Set(urls).size, "no page listed twice").toBe(urls.length);

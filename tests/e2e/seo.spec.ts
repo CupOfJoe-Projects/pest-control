@@ -4,7 +4,6 @@
  */
 import { expect, test } from "@playwright/test";
 import { IS_DEMO, site } from "@/content/site";
-import { areas } from "@/content/areas";
 import { pests } from "@/content/pests";
 import { services } from "@/content/services";
 
@@ -19,7 +18,9 @@ const pages = [
   "/areas",
   "/privacy",
   "/terms",
-  `/areas/${areas[0].slug}`,
+  "/areas/lakeland",
+  "/areas/lakeland/rodent-control",
+  "/areas/winter-haven",
   ...pests.map((p) => `/pests/${p.slug}`),
   `/services/${services[0].slug}`,
 ];
@@ -63,7 +64,7 @@ test("pricing page has offer and FAQ structured data", async ({ request }) => {
 });
 
 test("pest, service, and town pages have service and breadcrumb structured data", async ({ request }) => {
-  for (const path of [`/pests/${pests[0].slug}`, `/services/${services[0].slug}`, `/areas/${areas[0].slug}`]) {
+  for (const path of [`/pests/${pests[0].slug}`, `/services/${services[0].slug}`, "/areas/winter-haven", "/areas/lakeland", "/areas/lakeland/rodent-control"]) {
     const html = await (await request.get(path)).text();
     const types = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
       (m) => JSON.parse(m[1])["@type"],
@@ -87,9 +88,20 @@ test("unknown pages return 404", async ({ request }) => {
 });
 
 test("old site URLs redirect to the new pages", async ({ request }) => {
-  const res = await request.get("/lakeland-pest-control", { maxRedirects: 0 });
-  expect([301, 308]).toContain(res.status());
-  expect(res.headers().location).toContain("/areas/lakeland");
+  const moved = {
+    "/lakeland-pest-control": "/areas/lakeland",
+    "/pestcontrolservices": "/services",
+    "/PestControl": "/services",
+    "/termites": "/services/termite-control",
+    "/buglibrary": "/pests",
+    "/service-areas": "/areas",
+  };
+  for (const [from, to] of Object.entries(moved)) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect([301, 308], from).toContain(res.status());
+    expect(new URL(res.headers().location, site.url).pathname, from).toBe(to);
+    expect((await request.get(to)).status(), to).toBe(200);
+  }
 });
 
 test("homepage names the main towns in its title, description, and one h1", async ({ request }) => {

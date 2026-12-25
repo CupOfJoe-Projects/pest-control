@@ -3,6 +3,7 @@ import { Icon } from "@/components/icons";
 import { PageHeader } from "@/components/site/page-header";
 import { Section, SectionHeading } from "@/components/site/section";
 import { CheckList } from "@/components/site/check-list";
+import { LakelandRodentLink } from "@/components/site/lakeland-rodent-link";
 import { PestGrid } from "@/components/site/pest-grid";
 import { HowItWorks } from "@/components/site/how-it-works";
 import { CtaBlock } from "@/components/site/cta-block";
@@ -85,6 +86,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <p key={p}>{p}</p>
               ))}
             </div>
+            {service.slug === "rodent-control" && <LakelandRodentLink className="mt-6" />}
           </div>
           <div className="rounded-lg border border-line bg-white p-6 sm:p-8">
             <h3 className="text-2xl font-extrabold text-ink">What is included</h3>

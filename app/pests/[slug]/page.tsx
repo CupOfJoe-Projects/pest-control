@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Phone, Search, ShieldCheck } from "lucide-react";
@@ -6,6 +5,8 @@ import { PageHeader } from "@/components/site/page-header";
 import { Container, Section, SectionHeading } from "@/components/site/section";
 import { CheckList } from "@/components/site/check-list";
 import { PestGrid } from "@/components/site/pest-grid";
+import { PestFigure } from "@/components/site/pest-photo";
+import { LakelandRodentLink } from "@/components/site/lakeland-rodent-link";
 import { CtaBlock } from "@/components/site/cta-block";
 import { QuoteSection } from "@/components/site/quote-form";
 import { ReviewStrip } from "@/components/site/review-strip";
@@ -13,7 +14,7 @@ import { PriceSection } from "@/components/site/price-coupon";
 import { CallButton, QuoteButton } from "@/components/site/cta-buttons";
 import { Faq } from "@/components/site/faq";
 import { areas } from "@/content/areas";
-import { pestDetails, type PestPhoto } from "@/content/pest-details";
+import { pestDetails } from "@/content/pest-details";
 import { pricesForPest } from "@/content/pricing";
 import { getPest, pests } from "@/content/pests";
 import { services } from "@/content/services";
@@ -37,23 +38,6 @@ export async function generateMetadata({ params }: PageProps<"/pests/[slug]">) {
     path: `/pests/${pest.slug}`,
     image: { src: photo.src.src, width: photo.src.width, height: photo.src.height, alt: photo.alt },
   });
-}
-
-/** A pest photo with its caption. Photos are AI generated, so captions stay generic. */
-function Photo({ photo, sizes, preload, className }: { photo: PestPhoto; sizes: string; preload?: boolean; className?: string }) {
-  return (
-    <figure className={className}>
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        sizes={sizes}
-        preload={preload}
-        placeholder="blur"
-        className="aspect-[4/3] w-full rounded-[16px] object-cover shadow-lg"
-      />
-      <figcaption className="mt-3 text-sm text-muted-ink">{photo.caption}</figcaption>
-    </figure>
-  );
 }
 
 export default async function PestPage({ params }: PageProps<"/pests/[slug]">) {
@@ -86,7 +70,7 @@ export default async function PestPage({ params }: PageProps<"/pests/[slug]">) {
         title={detail.title}
         intro={<p>{pest.short}</p>}
         asideOnPhones
-        aside={<Photo photo={detail.photo} sizes="(min-width: 768px) 40vw, 100vw" preload />}
+        aside={<PestFigure photo={detail.photo} sizes="(min-width: 768px) 40vw, 100vw" preload />}
       />
 
       {prices.length > 0 ? (
@@ -157,7 +141,7 @@ export default async function PestPage({ params }: PageProps<"/pests/[slug]">) {
 
       <Section labelledBy="problem-title">
         <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-16">
-          <Photo photo={detail.scene} sizes="(min-width: 768px) 50vw, 100vw" />
+          <PestFigure photo={detail.scene} sizes="(min-width: 768px) 50vw, 100vw" />
           <div>
             <SectionHeading id="problem-title" title={detail.problemTitle} />
             <div className="mt-5 space-y-4 text-lg text-ink/85">
@@ -235,6 +219,7 @@ export default async function PestPage({ params }: PageProps<"/pests/[slug]">) {
             </li>
           ))}
         </ul>
+        {(pest.slug === "rats" || pest.slug === "mice") && <LakelandRodentLink className="mt-8" />}
         {relatedServices.length > 0 && (
           <p className="mt-8 text-lg text-ink">
             <span className="font-semibold">Related services: </span>
