@@ -1,28 +1,26 @@
 import { Section, SectionHeading } from "./section";
 import { faqs } from "@/content/faq";
-import { JsonLd } from "@/lib/seo";
+import { JsonLd, faqJsonLd } from "@/lib/seo";
 
-/** Accordion built on <details>, so it works without JavaScript. */
-export function Faq({ className }: { className?: string }) {
+/** Accordion built on <details>, so it works without JavaScript. Shows the site wide questions unless given its own. */
+export function Faq({
+  className,
+  items = faqs,
+  title = "Straight answers",
+}: {
+  className?: string;
+  items?: { q: string; a: string }[];
+  title?: string;
+}) {
   return (
     <Section id="faq" labelledBy="faq-title" className={className}>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        }}
-      />
+      <JsonLd data={faqJsonLd(items)} />
       <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div data-reveal>
-          <SectionHeading id="faq-title" eyebrow="FAQ" title="Straight answers" intro="Still wondering about something? Call us. We like questions." />
+          <SectionHeading id="faq-title" eyebrow="FAQ" title={title} intro="Still wondering about something? Call us. We like questions." />
         </div>
         <div data-reveal className="divide-y divide-line rounded-[16px] border border-line bg-white">
-          {faqs.map((f) => (
+          {items.map((f) => (
             <details key={f.q} className="group">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-heading text-lg font-bold text-ink sm:px-6 [&::-webkit-details-marker]:hidden">
                 {f.q}

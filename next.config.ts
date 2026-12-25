@@ -23,7 +23,6 @@ const nextConfig: NextConfig = {
       "/mosquitocontrol": "/services/mosquito-control",
       "/specialty-pest-control": "/services/specialty-pest-control",
       "/ants": "/pests/ants",
-      "/bedbugs": "/pests/bed-bugs",
       "/beetles": "/pests/beetles",
       "/cockroaches": "/pests/cockroaches",
       "/crickets": "/pests/crickets",
@@ -49,7 +48,11 @@ const nextConfig: NextConfig = {
       "/eagle-lake-exterminator": "/areas/eagle-lake",
       "/auburndale": "/areas/auburndale",
     };
-    return Object.entries(old).map(([source, destination]) => ({ source, destination, permanent: true }));
+    return [
+      ...Object.entries(old).map(([source, destination]) => ({ source, destination, permanent: true })),
+      // Bed bugs are not offered right now (SHOW_BED_BUGS in content/site.ts). Temporary, so the page can come back.
+      ...["/bedbugs", "/pests/bed-bugs"].map((source) => ({ source, destination: "/pests", permanent: false })),
+    ];
   },
   turbopack: {
     rules: {

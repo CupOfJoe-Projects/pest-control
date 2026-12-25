@@ -7,7 +7,7 @@ import { services } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  topic: "Pest Control Services",
+  topic: "Pest Control Services in Polk County, FL",
   description:
     "Home, rental, and business pest control plus rodent, mosquito, and specialty services across Polk County. Family owned since 1959.",
   path: "/services",
@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <PageHeader
         crumbs={[{ label: "Services" }]}
         eyebrow="Services"
-        title="Pest control services"
+        title="Pest control services in Polk County"
         intro={<p>Homes, rentals, and businesses across Polk County. One local team for all of it.</p>}
       />
       <Section labelledBy="all-services-title">

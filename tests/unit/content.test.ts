@@ -7,11 +7,13 @@
 import { describe, expect, it } from "vitest";
 import { areas } from "@/content/areas";
 import { pests } from "@/content/pests";
+import { pestDetails } from "@/content/pest-details";
+import { costFaq } from "@/lib/pest-costs";
 import { services } from "@/content/services";
 import { priceGroups, PRICE_NOTE } from "@/content/pricing";
 import { pressItems } from "@/content/press";
 import { faqs } from "@/content/faq";
-import { GOOGLE_RATING, mainNav, site } from "@/content/site";
+import { GOOGLE_RATING, mainNav, SHOW_BED_BUGS, site } from "@/content/site";
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const dupes = (list: string[]) => list.filter((v, i) => list.indexOf(v) !== i);
@@ -83,6 +85,59 @@ describe("service areas", () => {
       expect(a.blurb.trim(), a.name).not.toBe("");
       expect(a.intro.length, a.name).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("pest pages", () => {
+  it.each(pests.map((p) => [p.name, p] as const))("%s has photos, facts, questions, and sources", (_, pest) => {
+    const d = pestDetails[pest.slug];
+    expect(d, `add "${pest.slug}" to content/pest-details.ts`).toBeTruthy();
+    expect(d.title.length, "search title is short enough to show in Google").toBeLessThanOrEqual(38);
+    expect(d.description.length, "search description").toBeLessThanOrEqual(165);
+    expect(d.photo.alt.trim()).not.toBe("");
+    expect(d.scene.alt.trim()).not.toBe("");
+    expect(d.stats.length).toBeGreaterThanOrEqual(3);
+    expect(d.kinds.length).toBeGreaterThanOrEqual(2);
+    expect(d.faqs.length).toBeGreaterThanOrEqual(3);
+    expect(d.sources.length, "numbers need a source").toBeGreaterThan(0);
+    for (const s of d.sources) expect(s.url).toMatch(/^https:\/\//);
+    expect(dupes([costFaq(pest).q, ...d.faqs.map((f) => f.q)])).toEqual([]);
+  });
+
+  it("only mention prices that match that pest's coupons", () => {
+    for (const pest of pests) {
+      const amounts = allPrices.filter((p) => p.pests?.includes(pest.slug)).map((p) => p.headline.amount);
+      const { description, faqs: qs, problem, treat } = pestDetails[pest.slug];
+      const text = [description, ...qs.map((f) => f.a), ...problem, ...treat].join(" ");
+      for (const price of text.match(/\$\d+/g) ?? []) expect(amounts, `${pest.name} mentions ${price}`).toContain(price);
+    }
+  });
+});
+
+describe("copy style", () => {
+  /** Every sentence in the content files, without links, slugs, and image paths. */
+  function sentences(value: unknown): string[] {
+    if (typeof value === "string") return /\s/.test(value) ? [value] : [];
+    if (Array.isArray(value)) return value.flatMap(sentences);
+    if (value && typeof value === "object") return Object.values(value).flatMap(sentences);
+    return [];
+  }
+  const copy = sentences([pests, pestDetails, services, priceGroups, PRICE_NOTE, faqs, areas, pests.map(costFaq)]);
+
+  it("has no dashes or hyphenated words (phone numbers are fine)", () => {
+    const bad = copy.filter((s) => /[–—]|[a-z]-[a-z]| - /i.test(s));
+    expect(bad).toEqual([]);
+  });
+
+  it("skips the words the owner does not like", () => {
+    expect(copy.filter((s) => /comprehensive|cutting edge|\bsolutions?\b|elevate/i.test(s))).toEqual([]);
+  });
+});
+
+describe("bed bugs (not offered right now)", () => {
+  it.skipIf(SHOW_BED_BUGS)("are not mentioned anywhere on the site", () => {
+    const shown = pests.map((p) => [p, pestDetails[p.slug]]);
+    expect(JSON.stringify([shown, services, priceGroups, faqs, areas, pressItems])).not.toMatch(/bed.?bug/i);
   });
 });
 

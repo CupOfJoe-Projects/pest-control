@@ -7,6 +7,8 @@ export type Service = {
   /** Short label for homepage audience cards, e.g. "For Homeowners". */
   audience?: string;
   short: string;
+  /** Search title and main heading, written the way people search. */
+  title: string;
   description: string[];
   /** Three short bullets for cards. */
   highlights: string[];
@@ -22,10 +24,11 @@ const allServices: Service[] = [
   {
     slug: "homeowner-services",
     name: "Homeowner Services",
+    title: "Home Pest Control in Polk County, FL",
     audience: "For Homeowners",
     short: "Year round protection for your home, inside and out.",
     description: [
-      "Florida never really gets a winter, so the bugs never really leave. Our home plan keeps them out all year with regular visits, not a one time spray and a handshake.",
+      "Florida never really gets a winter, so the bugs never really leave. Our home plan keeps them out all year with regular visits.",
       "Every visit starts with a walk around. We look at where pests get in, where they hide, and what is drawing them. Then we treat the spots that matter and tell you what we found.",
     ],
     highlights: [
@@ -47,6 +50,7 @@ const allServices: Service[] = [
   {
     slug: "property-management-services",
     name: "Property Management Services",
+    title: "Rental and HOA Pest Control, Polk County",
     audience: "For Property Managers",
     short: "One call covers every unit at every property.",
     description: [
@@ -66,11 +70,12 @@ const allServices: Service[] = [
       "Simple billing across multiple properties",
     ],
     icon: "building",
-    pests: ["cockroaches", "bed-bugs", "ants", "rats", "mice", "fleas"],
+    pests: ["cockroaches", "ants", "rats", "mice", "fleas"],
   },
   {
     slug: "commercial-services",
     name: "Commercial Services",
+    title: "Commercial Pest Control, Polk County FL",
     audience: "For Businesses",
     short: "Quiet, reliable service that keeps your business clean and your customers happy.",
     description: [
@@ -95,9 +100,10 @@ const allServices: Service[] = [
   {
     slug: "rodent-control",
     name: "Rodent Control",
+    title: "Rodent Control in Polk County, FL",
     short: "We find how rats and mice get in, then close the door on them.",
     description: [
-      "Trapping a rat is the easy part. Keeping the next one out is the real job. We track down entry points, from roof lines to gaps around pipes, and seal them up.",
+      "Traps take care of the rats you have now. Sealing the holes keeps new ones out, so we track down entry points, from roof lines to gaps around pipes, and close them.",
       "We set traps and bait stations where they do the most good and away from kids and pets, then come back to check them until the problem is gone.",
     ],
     highlights: [
@@ -118,6 +124,7 @@ const allServices: Service[] = [
   {
     slug: "mosquito-control",
     name: "Mosquito Control",
+    title: "Mosquito Service in Polk County, FL",
     short: "Take your yard back from Florida mosquitoes.",
     description: [
       "Polk County has hundreds of lakes, and every one of them helps raise mosquitoes. From the first summer rains to the end of the season, they can make a back yard useless.",
@@ -140,28 +147,30 @@ const allServices: Service[] = [
   {
     slug: "specialty-pest-control",
     name: "Specialty Pest Control",
-    short: "Bed bugs, bats, gophers, and the odd stuff other companies pass on.",
+    title: "Bee, Bat, and Gopher Control",
+    short: "Bees, bats, gophers, and the odd stuff other companies pass on.",
     description: [
-      "Some pests need more than a regular spray. Bed bugs, bats in the attic, and gophers tearing up the lawn each take their own plan.",
+      "Some pests need more than a regular spray. Bees in the wall, bats in the attic, and gophers tearing up the lawn each take their own plan.",
       "Tell us what you are seeing. If it is something odd, send a photo through our text line and we will tell you what it is and what it takes to fix.",
     ],
     highlights: [
-      "Bed bug treatment",
+      "Bee and yellow jacket treatment",
       "Bat exclusion done right",
       "Gopher control for lawns",
     ],
     bullets: [
-      "Bed bug treatment with a follow up visit",
+      "Bee and yellow jacket treatment",
       "Bat exclusion that follows Florida rules",
       "Gopher control for lawns and gardens",
       "Help identifying bugs you have never seen before",
     ],
     icon: "bug",
-    pests: ["bed-bugs", "bats", "gophers", "beetles", "specialty-bugs"],
+    pests: ["bats", "gophers", "beetles", "specialty-bugs"],
   },
   {
     slug: "termite-control",
     name: "Termite Control",
+    title: "Termite Control in Polk County, FL",
     short: "Inspections and treatment to protect the biggest thing you own.",
     description: [
       "Subterranean termites are active across Central Florida, and most people never see them until the damage is done. Spring swarms are often the first sign.",

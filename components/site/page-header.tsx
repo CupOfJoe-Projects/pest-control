@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { Container } from "./section";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { CallButton, QuoteButton } from "./cta-buttons";
 
 export type Crumb = { label: string; href?: string };
@@ -12,6 +14,7 @@ export function PageHeader({
   title,
   intro,
   aside,
+  asideOnPhones = false,
   showCtas = true,
 }: {
   crumbs: Crumb[];
@@ -19,11 +22,19 @@ export function PageHeader({
   title: string;
   intro?: ReactNode;
   aside?: ReactNode;
+  /** Show the aside on phones too, and give it more room on wide screens. For photos. */
+  asideOnPhones?: boolean;
   showCtas?: boolean;
 }) {
   return (
     <section aria-labelledby="page-title" className="border-b border-line">
-      <Container className="grid items-center gap-8 py-8 sm:py-12 md:grid-cols-[1.4fr_0.6fr] lg:py-16">
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <Container
+        className={cn(
+          "grid items-center gap-8 py-8 sm:py-12 lg:py-16",
+          asideOnPhones ? "md:grid-cols-[1.15fr_0.85fr] lg:gap-12" : "md:grid-cols-[1.4fr_0.6fr]",
+        )}
+      >
         <div>
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-ink">
@@ -60,7 +71,7 @@ export function PageHeader({
             </div>
           )}
         </div>
-        {aside && <div className="hidden md:block">{aside}</div>}
+        {aside && <div className={asideOnPhones ? undefined : "hidden md:block"}>{aside}</div>}
       </Container>
     </section>
   );

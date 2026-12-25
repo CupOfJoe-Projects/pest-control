@@ -1,4 +1,4 @@
-import { SHOW_TERMITES } from "./site";
+import { SHOW_BED_BUGS, SHOW_TERMITES } from "./site";
 import type { IconName } from "@/components/icons";
 
 export type Pest = {
@@ -91,8 +91,8 @@ const allPests: Pest[] = [
       "Larvae wiggling in birdbaths or buckets",
     ],
     florida: [
-      "Florida has around 80 kinds of mosquitoes, and Polk County has hundreds of lakes. Rainy season, roughly June through September, sends their numbers through the roof.",
-      "Some types, like the Asian tiger mosquito, can breed in a bottle cap of water and bite all day long, not just at dusk.",
+      "Florida has about 90 kinds of mosquitoes, and Polk County has hundreds of lakes. Rainy season, roughly June through September, sends their numbers through the roof.",
+      "Some types, like the Asian tiger mosquito, can breed in a bottle cap of water, and they bite in the middle of the day.",
     ],
     prevention: [
       "Dump standing water every week, even small amounts",
@@ -172,11 +172,11 @@ const allPests: Pest[] = [
       "Shredded paper or fabric used for nests",
     ],
     florida: [
-      "House mice can squeeze through a gap the size of a dime. When land gets cleared for new building around Polk County, or a cold front rolls through, they look for shelter indoors.",
+      "House mice can squeeze through a 1/4 inch gap, about the width of a pencil. When land gets cleared for new building around Polk County, or a cold front rolls through, they look for shelter indoors.",
       "Once inside, a pair of mice can become a whole family in a couple of months.",
     ],
     prevention: [
-      "Seal any gap the size of a dime or bigger",
+      "Seal any gap wider than a pencil",
       "Store food in hard containers",
       "Keep the garage and storage areas tidy",
       "Trim shrubs back from the house",
@@ -265,6 +265,7 @@ const allPests: Pest[] = [
     whenToCall:
       "Call as soon as you see swarmers or mud tubes. Termite damage is usually not covered by homeowners insurance.",
     icon: "termite",
+    common: true,
     termite: true,
   },
   {
@@ -280,8 +281,8 @@ const allPests: Pest[] = [
       "Bats flying out from the roof at sunset",
     ],
     florida: [
-      "Florida has more than a dozen native bat species, and they eat a huge number of mosquitoes. That is good news, right up until they move into your attic.",
-      "Bats are protected in Florida. Exclusion is not allowed during maternity season, April 15 through August 14, so pups are not trapped inside. Planning ahead matters.",
+      "Florida has 13 native bat species, and they eat a lot of night flying insects. They are good to have around, right up until they move into your attic.",
+      "Bats are protected in Florida. Shutting them out is not allowed without a state permit during maternity season, April 15 to August 15, so pups are not trapped inside.",
     ],
     prevention: [
       "Check soffits, vents, and roof lines for gaps",
@@ -423,7 +424,9 @@ const allPests: Pest[] = [
   },
 ];
 
-export const pests = allPests.filter((p) => !p.termite || SHOW_TERMITES);
+export const pests = allPests.filter(
+  (p) => (!p.termite || SHOW_TERMITES) && (p.slug !== "bed-bugs" || SHOW_BED_BUGS),
+);
 
 export const commonPests = pests.filter((p) => p.common);
 

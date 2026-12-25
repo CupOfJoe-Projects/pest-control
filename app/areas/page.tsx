@@ -8,7 +8,7 @@ import { areas } from "@/content/areas";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  topic: "Service Areas",
+  topic: "Pest Control Near You in Polk County, FL",
   description:
     "Pest control across Polk County: Lakeland, Bartow, Winter Haven, Auburndale, Lake Wales, Haines City, and more. Family owned since 1959.",
   path: "/areas",
@@ -20,7 +20,7 @@ export default function AreasPage() {
       <PageHeader
         crumbs={[{ label: "Service Areas" }]}
         eyebrow="Service areas"
-        title="Serving all of Polk County"
+        title="Pest control in every Polk County town"
         intro={<p>From our office in Bartow, we cover every town in the county. Here are the places we go most.</p>}
       />
       <Section labelledBy="map-title">

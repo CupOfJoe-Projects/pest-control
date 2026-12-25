@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
 import { GOOGLE_RATING, site } from "@/content/site";
 import { areas } from "@/content/areas";
+import type { PriceItem } from "@/content/pricing";
 import { services } from "@/content/services";
 
-/** Title pattern: "[Topic] | McDonald Exterminators | Polk County, FL" */
+/**
+ * Title pattern: "[Topic] | McDonald Exterminators | Polk County, FL". A topic
+ * that already names the place ("... in Lakeland, FL") does not repeat it.
+ */
 export function pageTitle(topic: string) {
+  if (/\bFL\b/.test(topic)) return `${topic} | ${site.name}`;
   return `${topic} | ${site.name} | ${site.region}`;
 }
 
 export function pageMetadata({
   description,
   path,
+  image,
   ...name
 }: ({ topic: string } | { /** The whole title, skipping the pattern. Homepage only. */ fullTitle: string }) & {
   description: string;
   path: string;
+  /** Picture for shared links. Leave out to use the site wide one. */
+  image?: { src: string; width: number; height: number; alt: string };
 }): Metadata {
   const title = "fullTitle" in name ? name.fullTitle : pageTitle(name.topic);
   return {
@@ -28,8 +36,9 @@ export function pageMetadata({
       siteName: site.name,
       locale: "en_US",
       type: "website",
+      ...(image && { images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] }),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, ...(image && { images: [image.src] }) },
   };
 }
 
@@ -80,6 +89,70 @@ export function localBusinessJsonLd() {
         bestRating: 5,
       },
     }),
+  };
+}
+
+/** The "Home > Pests > Ants" trail. `crumbs` leaves out Home, and the last one is the current page. */
+export function breadcrumbJsonLd(crumbs: { label: string; href?: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ label: "Home", href: "/" }, ...crumbs].map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.href && { item: `${site.url}${c.href}` }),
+    })),
+  };
+}
+
+/** One service, who provides it, where, and the prices shown on that page. */
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+  image,
+  area = "Polk County, FL",
+  prices = [],
+}: {
+  name: string;
+  description: string;
+  path: string;
+  image?: string;
+  area?: string;
+  prices?: PriceItem[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: `${site.url}${path}`,
+    ...(image && { image: `${site.url}${image}` }),
+    areaServed: area,
+    provider: { "@type": "LocalBusiness", "@id": `${site.url}/#business`, name: site.name, telephone: "+1-863-533-1294" },
+    ...(prices.length > 0 && {
+      offers: prices.map((p) => ({
+        "@type": "Offer",
+        name: p.name,
+        description: [p.headline.prefix, p.headline.amount, p.headline.label.toLowerCase()].filter(Boolean).join(" "),
+        price: p.price ?? 0,
+        priceCurrency: "USD",
+        url: `${site.url}${path}`,
+      })),
+    }),
+  };
+}
+
+export function faqJsonLd(faqs: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 }
 

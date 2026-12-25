@@ -13,7 +13,7 @@ export const pestOptions = [
 const promises = [
   "No pressure, no obligation",
   "No contract required",
-  "Local techs, not a call center",
+  "Local techs and a local office",
   "Honest prices, explained up front",
 ];
 

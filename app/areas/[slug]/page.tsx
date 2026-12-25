@@ -13,7 +13,8 @@ import { areas, getArea } from "@/content/areas";
 import { getPests } from "@/content/pests";
 import { services } from "@/content/services";
 import { reviewsFor } from "@/content/reviews";
-import { pageMetadata } from "@/lib/seo";
+import { priceItems, PRICE_NOTE } from "@/content/pricing";
+import { JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return areas.map((a) => ({ slug: a.slug }));
@@ -35,10 +36,20 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
   const area = getArea(slug);
   if (!area) notFound();
   const localPests = getPests(area.pests);
+  const localPrices = priceItems.filter((i) => i.pests?.some((p) => area.pests.includes(p)));
   const nearby = areas.filter((a) => a.slug !== area.slug);
 
   return (
     <>
+      <JsonLd
+        data={serviceJsonLd({
+          name: `Pest Control in ${area.name}, FL`,
+          description: area.blurb,
+          path: `/areas/${area.slug}`,
+          area: `${area.name}, FL`,
+          prices: localPrices,
+        })}
+      />
       <PageHeader
         crumbs={[{ label: "Service Areas", href: "/areas" }, { label: area.name }]}
         eyebrow={area.blurb}
@@ -65,6 +76,31 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
         />
         <PestGrid pests={localPests} className="mt-8" />
       </Section>
+
+      {localPrices.length > 0 && (
+        <Section labelledBy="area-prices-title" className="bg-white">
+          <SectionHeading id="area-prices-title" title={`Pest control prices in ${area.name}`} intro={PRICE_NOTE} />
+          <ul className="mt-8 divide-y divide-line rounded-lg border border-line bg-cream">
+            {localPrices.map((i) => (
+              <li key={i.id} className="flex items-baseline justify-between gap-6 px-5 py-4">
+                <span className="text-lg font-semibold text-ink">{i.name}</span>
+                <span className="text-right">
+                  <span className="font-heading text-xl font-extrabold text-green tabular-nums">
+                    {i.headline.prefix && `${i.headline.prefix} `}
+                    {i.headline.amount}
+                  </span>
+                  <span className="block text-sm text-muted-ink">{i.headline.label}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5">
+            <Link href="/pricing" className="font-semibold text-green underline underline-offset-4">
+              See every price and coupon
+            </Link>
+          </p>
+        </Section>
+      )}
 
       <QuoteSection />
 

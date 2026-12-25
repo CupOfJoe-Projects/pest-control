@@ -21,7 +21,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Do you require a contract?",
-    a: "No. There is no contract required. Stay with us because the service is good, not because you signed something. We go over your plan and price with you at the first visit, so you know exactly what you are getting before we start.",
+    a: "No. There is no contract required. We go over your plan and price with you at the first visit, so you know exactly what you are getting before we start.",
   },
   {
     q: "What if the bugs come back?",

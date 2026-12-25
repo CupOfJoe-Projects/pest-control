@@ -9,9 +9,9 @@ import { site } from "@/content/site";
 import { JsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  topic: "Pest Control Prices",
+  topic: "Pest Control Prices in Polk County, FL",
   description:
-    "Pest control prices in Polk County: one time prices with no monthly fees. Pest control from $199, mosquito yard treatment from $149, rodent control, free termite inspections, and more. No contract required.",
+    "What pest control costs in Polk County. Pest control from $199, mosquito treatment from $149, free termite inspections. No monthly fees and no contract.",
   path: "/pricing",
 });
 

@@ -13,7 +13,7 @@ import { pricesForService } from "@/content/pricing";
 import { EstBadge } from "@/components/site/est-badge";
 import { getService, services } from "@/content/services";
 import { getPests } from "@/content/pests";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 import { SlotImage } from "@/components/site/slot-image";
 import { images, type ImageSlot } from "@/lib/images";
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const service = getService(slug);
   if (!service) return {};
   return pageMetadata({
-    topic: service.name,
+    topic: service.title,
     description: `${service.short} Family owned pest control in Polk County since 1959. Call 863-533-1294.`,
     path: `/services/${service.slug}`,
   });
@@ -47,10 +47,18 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   return (
     <>
+      <JsonLd
+        data={serviceJsonLd({
+          name: service.title,
+          description: service.short,
+          path: `/services/${service.slug}`,
+          prices: pricesForService(service.slug),
+        })}
+      />
       <PageHeader
         crumbs={[{ label: "Services", href: "/services" }, { label: service.name }]}
         eyebrow={service.audience ?? "Service"}
-        title={service.name}
+        title={service.title}
         intro={<p>{service.short}</p>}
         aside={
           <div className="relative">

@@ -44,7 +44,8 @@ All copy lives in typed files under `/content`. There is no CMS.
 | --- | --- |
 | `content/site.ts` | Business name, phone, address, email, text line, nav, **feature flags**, and **rating placeholders** |
 | `content/services.ts` | Service pages: name, short line, description, bullets, icon, pests covered |
-| `content/pests.ts` | Pest library: signs, why they show up in Florida, prevention tips, when to call |
+| `content/pests.ts` | Pest pages, short part: signs, why they show up in Florida, prevention tips, when to call |
+| `content/pest-details.ts` | Pest pages, long part: search title and description, photos, stats, kinds, treatment steps, questions, sources. Every number must come from a listed source |
 | `content/areas.ts` | City pages: blurb, local intro (written differently per city), common pests, map coordinates |
 | `content/reviews.ts` | Reviews for the trust wall marquee. Real 5 star Google reviews, word for word |
 | `content/pricing.ts` | Coupons: one time prices, question dropdowns, and which pest and service pages show each one. Homepage coupon tabs and `/pricing` |
@@ -57,13 +58,14 @@ All copy lives in typed files under `/content`. There is no CMS.
 
 Pages for every service, pest, and area are generated from these files with `generateStaticParams`. Add an entry and the page and links appear automatically (and the sitemap entry on production).
 
-**Copy rules:** short and plain, no em dashes, no hyphens in visible copy (write "family owned", "same day"), no "comprehensive", "cutting edge", "solutions", or "elevate".
+**Copy rules** (the full voice guide is `BRAND_VOICE.md`): short and plain, no em dashes, no hyphens in visible copy (write "family owned", "same day"), no "comprehensive", "cutting edge", "solutions", or "elevate".
 
 ### Flags (`content/site.ts`)
 
 | Flag | Default | Effect |
 | --- | --- | --- |
 | `SHOW_TERMITES` | `true` | Shows the termite service and termite pest page everywhere |
+| `SHOW_BED_BUGS` | `false` | Bed bugs are not offered (owner, December 2026). `true` brings back the pest page; see the note beside it for the other steps |
 | `SHOW_OFFER` | `true` | Shows the intro offer bar and offer callouts |
 | `IS_DEMO` | `VERCEL_ENV !== "production"` | **Preview guardrail.** True on previews and local builds: robots.txt disallows everything, every page is `noindex, nofollow`, the sitemap is empty. False on production, so Google indexes www.mcdonaldexterminators.com |
 | `GOOGLE_RATING` | `{ 5.0, 204 }` (real, checked Nov 20, 2026) | Rating shown in the hero, trust wall, and JSON-LD. Set to `null` to hide it everywhere |

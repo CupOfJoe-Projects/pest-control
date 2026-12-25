@@ -25,12 +25,12 @@ const values = [
   {
     icon: Phone,
     title: "We pick up the phone",
-    text: "Call during business hours and you get a real person in our office, not a phone tree in another state.",
+    text: "Call during business hours and you get a real person in our Bartow office.",
   },
   {
     icon: ThumbsUp,
     title: "We do it right the first time",
-    text: "We take the time to find where pests come from, not just spray what we can see.",
+    text: "We take the time to find where the pests are coming from before we treat.",
   },
   {
     icon: HeartHandshake,

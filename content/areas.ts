@@ -83,7 +83,7 @@ export const areas: Area[] = [
     name: "Fort Meade",
     blurb: "Small town service for the oldest town in Polk.",
     intro: [
-      "Fort Meade is the oldest town in Polk County, and we treat it like a neighbor, not a stop on a route.",
+      "Fort Meade is the oldest town in Polk County, and we are glad to make the drive.",
       "Homes near the Peace River and older properties around town see their share of mosquitoes, roaches, and rodents looking for shelter.",
     ],
     pests: ["mosquitoes", "cockroaches", "rats", "mice"],
@@ -117,7 +117,7 @@ export const areas: Area[] = [
     blurb: "Quiet lakeside living with careful pest control.",
     intro: [
       "Babson Park sits on Crooked Lake along the Ridge, surrounded by groves and natural land.",
-      "Out here we see more pressure from the outdoors. Roof rats come in from the groves, gophers dig through sandy lawns, and mosquitoes breed near the water. We work with that, not against it.",
+      "Out here we see more pressure from the outdoors. Roof rats come in from the groves, gophers dig through sandy lawns, and mosquitoes breed near the water.",
     ],
     pests: ["rats", "gophers", "mosquitoes", "spiders"],
     coords: [27.832, -81.5226],

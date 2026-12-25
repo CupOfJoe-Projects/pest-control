@@ -6,6 +6,7 @@ import { BrandIcon, type BrandIconName } from "./brand-icon";
 import { CERTIFIED_OPERATOR_LICENSE, FDACS_LICENSE, fullAddress, mapsUrl, site } from "@/content/site";
 import { services } from "@/content/services";
 import { areas } from "@/content/areas";
+import { pests } from "@/content/pests";
 import { getCurrentYear } from "@/lib/year";
 import { TextUsLink } from "@/components/site/text-us-link";
 
@@ -88,7 +89,7 @@ export async function Footer() {
               ))}
               <li>
                 <Link href="/pests" className={linkClass}>
-                  Pest library
+                  All pests
                 </Link>
               </li>
             </ul>
@@ -148,7 +149,22 @@ export async function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-cream/15 pt-6 text-sm text-cream/75 sm:flex-row sm:justify-between">
+        <nav aria-labelledby="footer-pests" className="mt-12 border-t border-cream/15 pt-8">
+          <h2 id="footer-pests" className="font-heading text-lg font-bold">
+            Pests we treat
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">
+            {pests.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/pests/${p.slug}`} prefetch={false} className={linkClass}>
+                  {p.slug === "specialty-bugs" ? "Bees, wasps, and other bugs" : p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-8 flex flex-col gap-2 border-t border-cream/15 pt-6 text-sm text-cream/75 sm:flex-row sm:justify-between">
           <p>
             © {year} {site.name}. {fullAddress}.
             {FDACS_LICENSE && (

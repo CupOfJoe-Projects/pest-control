@@ -93,6 +93,12 @@ export const GTM_ID: string | null = "GTM-WH8QTB97";
 // false hides the termite service page, pest page, and their links.
 export const SHOW_TERMITES = true;
 
+// Bed bugs are not offered right now (owner, December 2026), but may be later.
+// true brings back the pest page and its links. Before switching it on: add a
+// price in content/pricing.ts, add "bed-bugs" to the services that cover it in
+// content/services.ts, and remove the bed bug redirects in next.config.ts.
+export const SHOW_BED_BUGS: boolean = false;
+
 // The intro offer. Edit it here only: the coupon, quote forms, plan cards, and
 // every call to action read from this. Swap it for seasonal offers, or set
 // SHOW_OFFER to false to hide it everywhere.

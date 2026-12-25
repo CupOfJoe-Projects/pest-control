@@ -13,6 +13,8 @@ describe("page metadata", () => {
     expect(m.description).toBe("Ants, gone.");
     expect(m.openGraph).toMatchObject({ url: "/pests/ants", siteName: site.name });
     expect(pageTitle("X")).toContain(site.name);
+    // A topic that already names the place does not say it twice.
+    expect(pageTitle("Pest Control in Lakeland, FL")).toBe(`Pest Control in Lakeland, FL | ${site.name}`);
   });
 
   it("uses a whole title as is, for the homepage", () => {

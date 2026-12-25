@@ -43,7 +43,8 @@ export function ReviewStrip({ match = [], className }: { match?: string[]; class
         </div>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {picked.map((r) => (
-            <li key={r.name}>
+            // min-w-0 lets a long reviewer name shorten instead of widening the page on phones.
+            <li key={r.name} className="min-w-0">
               <ReviewCard review={r} wide />
             </li>
           ))}

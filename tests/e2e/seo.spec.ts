@@ -20,7 +20,7 @@ const pages = [
   "/privacy",
   "/terms",
   `/areas/${areas[0].slug}`,
-  `/pests/${pests[0].slug}`,
+  ...pests.map((p) => `/pests/${p.slug}`),
   `/services/${services[0].slug}`,
 ];
 
@@ -60,6 +60,17 @@ test("pricing page has offer and FAQ structured data", async ({ request }) => {
     (m) => JSON.parse(m[1])["@type"],
   );
   expect(types).toContain("FAQPage");
+});
+
+test("pest, service, and town pages have service and breadcrumb structured data", async ({ request }) => {
+  for (const path of [`/pests/${pests[0].slug}`, `/services/${services[0].slug}`, `/areas/${areas[0].slug}`]) {
+    const html = await (await request.get(path)).text();
+    const types = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+      (m) => JSON.parse(m[1])["@type"],
+    );
+    expect(types, path).toEqual(expect.arrayContaining(["Service", "BreadcrumbList"]));
+    if (path.startsWith("/pests/")) expect(types).toContain("FAQPage");
+  }
 });
 
 test("robots.txt and sitemap.xml respond", async ({ request }) => {

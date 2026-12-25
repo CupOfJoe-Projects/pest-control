@@ -17,7 +17,7 @@ Most requests come from **someone who is not a developer**: the business owner o
 
 1. **Never bypass the tests.** No `--no-verify`, no deleting or loosening a test just to get a push through. If a test fails, either the edit is wrong or the rule the test guards has really changed. In the second case, confirm with the person first, then update the test and say so.
 2. **One time prices only.** The owner's rule: no monthly fees, no "/mo", anywhere. `tests/unit/content.test.ts` enforces it.
-3. **Copy style:** short and plain. No em dashes or en dashes, no hyphens in visible text (write "family owned", "same day", "one time"). Never "comprehensive", "cutting edge", "solutions", or "elevate".
+3. **Copy style:** read `BRAND_VOICE.md` before writing or editing any visible text. Short and plain. No em dashes or en dashes, no hyphens in visible text (write "family owned", "same day", "one time"). Never "comprehensive", "cutting edge", "solutions", or "elevate".
 4. **Reviews are real and word for word** (`content/reviews.ts`). Never write or edit a review.
 5. **Secrets stay secret.** `.env.local` is gitignored; never commit it, print it, or paste a key into chat or code. The GoHighLevel key (`GHL_CONTACT_FORM_API_KEY`, scopes contacts.readonly + contacts.write) is read only on the server in `lib/ghl.ts`; never give it a `NEXT_PUBLIC_` prefix or reference it from a client component.
 6. **Only production is indexed.** `IS_DEMO` in `content/site.ts` is true everywhere except the Vercel production deployment (`VERCEL_ENV` is `production`). Previews and local builds tell search engines to stay away; production allows them and lists every page in the sitemap. Do not hard code it.
@@ -53,7 +53,7 @@ All copy and business data is in typed files under `content/`. There is no CMS. 
 | Add or edit an FAQ | `content/faq.ts` (site wide) or the `faqs` on a coupon in `content/pricing.ts` |
 | Add a press feature or award | `content/press.ts`. Newest first. Put the image in `public/images/` and import it at the top of the file. |
 | Edit a town page or add a town | `content/areas.ts`. `pests` must use slugs that exist in `content/pests.ts`; `coords` is latitude, longitude. |
-| Edit a pest or service page | `content/pests.ts`, `content/services.ts` |
+| Edit a pest or service page | `content/pests.ts` (signs, prevention, when to call), `content/pest-details.ts` (search title, photos, stats, kinds, treatment steps, questions, sources), `content/services.ts`. A new pest needs an entry in both pest files. Every stat needs a source on the same entry. The "how much does it cost" question is written from the coupons by `lib/pest-costs.ts`. |
 | Add or change a team member | `content/team.ts` (photos in `public/images/team/`) |
 | Change the top menu | `mainNav` in `content/site.ts` |
 | Google Analytics, Google Ads, or other tracking tags | In `content/site.ts`: `GA_MEASUREMENT_ID` (Analytics), `GOOGLE_ADS_ID` and `GOOGLE_ADS_LEAD_CONVERSION` (Ads, loaded together with Analytics in `components/site/google-tags.tsx`), `META_PIXEL_ID` (Meta/Facebook Pixel, `components/site/meta-pixel.tsx`), and `GTM_ID` (Tag Manager, for other tags). Never add an Analytics or Ads tag inside Tag Manager too, or everything counts twice. |
