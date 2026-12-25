@@ -18,7 +18,7 @@ import { JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 const area = getArea("lakeland")!;
 const topic = "Pest Control in Lakeland, FL";
 const description =
-  "Family owned pest control that started in Lakeland in 1959. Rats, roaches, ants, termites, and more. Same day service if you call before 2 PM. 863-533-1294.";
+  "Family owned pest control for Lakeland homes and businesses since 1959. Rats, roaches, ants, termites, and more. Call before 2 PM for same day service. 863-533-1294.";
 const path = "/areas/lakeland";
 
 export const metadata = pageMetadata({ topic, description, path });

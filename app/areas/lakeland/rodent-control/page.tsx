@@ -140,8 +140,8 @@ export default function LakelandRodentPage() {
             <SectionHeading id="price-title" title="What it costs" />
             <div className="mt-5 max-w-2xl space-y-4 text-lg text-ink/85">
               <p>
-                Rat control starts at {ratPrice.headline.amount} for homes up to 3,000 square feet. If your house is
-                bigger, ask us for a quote.
+                Rat control starts at {ratPrice.headline.amount} for homes up to 3,000 square feet, and mice are covered
+                too. If your house is bigger, ask us for a quote.
               </p>
               <p>
                 Sealing the entry points is separate work. Every roof is different, so we quote it after the inspection.

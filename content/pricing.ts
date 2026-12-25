@@ -8,9 +8,12 @@ import type { IconName } from "@/components/icons";
 // Anything the owner marked "confirm before publishing" is handled as a quote
 // (owner's call, November 2026): those coupons use a "Request..." button that
 // goes to the quote form, and the unconfirmed detail is never stated on the
-// site. Still open: which pests the $299 one time service covers, mouse coverage
-// on Platinum, German roach installment terms, fire ant terms, and prices for
+// site. Still open: which pests the $299 one time service covers,
+// German roach installment terms, fire ant terms, and prices for
 // homes above the first size tier.
+
+// Owner, December 2026: the $299 rodent price covers rats and mice. Sealing
+// entry points is never included. It is separate work with its own quote.
 
 export type PriceAction =
   /** Opens the phone dialer. */
@@ -165,14 +168,16 @@ export const priceGroups: PriceGroup[] = [
         faqs: [
           { q: "How long will it take to get rid of rats?", a: "It depends on how many there are and how they are getting in. We will tell you what to expect after the inspection." },
           { q: "Will they leave on their own?", a: "Rarely. Once rats find food and shelter, they stay and have more rats." },
+          { q: "Does it cover mice?", a: "Yes. Mice are covered in the same price." },
+          { q: "Can you seal the entry points too?", a: "Yes, but it is not included. Sealing is separate work, and we will give you a price for it after the inspection." },
           { q: "Do rats go in clean houses?", a: "Yes. Rats come in for shelter and water as well as food." },
-          { q: "What does the price include?", a: "An inspection for rat activity and entry points, then a treatment plan with your price before we start. Priced for homes up to 3,000 sq. ft." },
+          { q: "What does the price include?", a: "An inspection for rodent activity and entry points, then a treatment plan with your price before we start. Priced for homes up to 3,000 sq. ft." },
           SAME_DAY,
         ],
         qualifier: rodentSize,
-        description: "We look for where the rats are and how they are getting in, then give you a plan and a price before any work starts.",
+        description: "Covers rats and mice. We look for where they are and how they are getting in, then give you a plan and a price before any work starts. Sealing the holes is a separate quote.",
         action: { kind: "quote", label: "Claim This Coupon" },
-        pests: ["rats"],
+        pests: ["rats", "mice"],
         services: ["rodent-control"],
         price: 299,
       },
@@ -183,12 +188,12 @@ export const priceGroups: PriceGroup[] = [
         headline: { prefix: "From", amount: "$299", label: "Pest + rodent" },
         faqs: [
           { q: "How is this different from rat control?", a: "Platinum combines general pest service with rodent control, so one service covers both." },
-          { q: "Does it cover mice?", a: "Ask us about mouse coverage when you call. We will tell you what is included for your home." },
+          { q: "Does it cover mice?", a: "Yes. Mice are covered in the same price." },
           { q: "Can you seal the entry points?", a: "Yes. Sealing is separate work, and we will give you a price for it after the inspection." },
           CONTRACT,
         ],
         qualifier: rodentSize,
-        description: "Bugs and rodents handled in one visit. Ask about mouse coverage, and about a separate quote for sealing the holes.",
+        description: "Bugs, rats, and mice handled in one visit. Sealing the holes is a separate quote.",
         action: { kind: "quote", label: "Claim This Coupon" },
         pests: ["rats", "mice"],
         services: ["rodent-control", "homeowner-services"],

@@ -136,7 +136,7 @@ const allPests: Pest[] = [
     slug: "rats",
     name: "Rats",
     singular: "Rat",
-    short: "Roof rats in the attic or Norway rats under the house. We get them out and keep them out.",
+    short: "Roof rats in the attic or Norway rats under the house. We trap them and check back until they are gone.",
     hook: "Scratching in the attic after dark?",
     signs: [
       "Scratching or running sounds in the attic at night",
@@ -155,7 +155,7 @@ const allPests: Pest[] = [
       "Screen vents and seal gaps around utility lines",
     ],
     whenToCall:
-      "Rats chew wiring, which is a real fire risk. Call at the first sign. We trap, seal the entry points, and check back until they are gone.",
+      "Rats chew wiring, which is a real fire risk. Call at the first sign. We trap them, show you how they got in, and check back until they are gone.",
     icon: "rat",
     common: true,
   },
@@ -163,7 +163,7 @@ const allPests: Pest[] = [
     slug: "mice",
     name: "Mice",
     singular: "Mouse",
-    short: "Small, fast, and sneaky. We find where they get in and close it up.",
+    short: "Small, fast, and sneaky. We find where they get in and trap them.",
     hook: "Droppings in the pantry or drawers?",
     signs: [
       "Tiny droppings in drawers, cabinets, or the pantry",

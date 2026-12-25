@@ -101,19 +101,19 @@ const allServices: Service[] = [
     slug: "rodent-control",
     name: "Rodent Control",
     title: "Rodent Control in Polk County, FL",
-    short: "We find how rats and mice get in, then close the door on them.",
+    short: "We find how rats and mice get in, trap them, and check back until they are gone.",
     description: [
-      "Traps take care of the rats you have now. Sealing the holes keeps new ones out, so we track down entry points, from roof lines to gaps around pipes, and close them.",
+      "Traps take care of the rats you have now. We also track down how they got in, from roof lines to gaps around pipes, and show you each spot. Sealing those holes keeps new ones out. It is separate work, and you get a price for it after the inspection.",
       "We set traps and bait stations where they do the most good and away from kids and pets, then come back to check them until the problem is gone.",
     ],
     highlights: [
-      "Entry points found and sealed",
+      "Entry points found and shown to you",
       "Traps placed away from kids and pets",
       "Follow ups until they are gone",
     ],
     bullets: [
       "Inspection of the attic, roof line, and crawl spaces",
-      "Sealing of entry points",
+      "Every entry point we find, shown to you",
       "Traps and tamper resistant bait stations",
       "Follow up visits until activity stops",
       "Tips to make your yard less inviting",

@@ -313,7 +313,7 @@ export const pestDetails: Record<string, PestDetail> = {
       { q: "I only saw one mouse. Is that a problem?", a: "Probably. Mice stay hidden, so by the time you see one there are usually more. Check under the sink and behind the stove for droppings." },
       { q: "What can I use to plug a mouse hole?", a: "Steel wool with caulk over it works for small gaps. Use metal flashing or cement for bigger ones. Mice chew right through foam and plastic." },
       { q: "How do I clean up droppings?", a: "Air out the room, put on gloves, and wet the droppings with disinfectant. Wait five minutes and wipe them up with a paper towel. Do not sweep or vacuum them dry." },
-      { q: "Does the Platinum service cover mice?", a: "Ask when you call. We will tell you what is included for your home before you book anything." },
+      { q: "Does the Platinum service cover mice?", a: "Yes. Platinum covers general pests, rats, and mice in one price. Sealing the holes is a separate quote." },
     ],
     sources: [
       { name: "CDC: How to Seal Up to Prevent Rodents", url: "https://www.cdc.gov/healthy-pets/rodent-control/seal-up.html" },

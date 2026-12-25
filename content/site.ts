@@ -22,7 +22,7 @@ export const site = {
     zip: "33830",
   },
   foundingYear: 1959,
-  foundingCity: "Lakeland",
+  foundingCity: "Bartow",
   /**
    * The number customers text (photos included). This is the GoHighLevel texting
    * number, not the main phone line: texts land in GoHighLevel → Conversations,
@@ -165,8 +165,7 @@ export const CALLBACK_MINUTES: number | null = 15;
 
 // TODO(owner): Confirm these milestones and years.
 export const TIMELINE = [
-  { year: "1959", text: "Started as a small family business" },
-  { year: "Later", text: "Moved the office to Bartow" },
+  { year: "1959", text: "Started in Bartow as a small family business" },
   { year: "Today", text: "Serving all of Polk County" },
 ];
 

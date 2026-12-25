@@ -172,7 +172,7 @@ export const ratPrice = price("rat");
 
 export const rodentIntro = [
   "You are lying in bed and something is running across the ceiling. It stops, scratches for a while, then takes off again. In this part of Florida, a roof rat is a good bet.",
-  "We are a family owned company that got its start in Lakeland in 1959. We will find how they are getting in, get them out, and tell you what it costs before we start.",
+  "We are family owned, and we have served Lakeland since 1959. We will find how they are getting in, get them out, and tell you what it costs before we start.",
 ];
 
 export const rodentSigns = [
@@ -253,7 +253,7 @@ export const rodentFaqs = [
     q: "Is sealing the entry points included?",
     a: "No. We can do it, but sealing is separate work. We will give you a price for it after the inspection.",
   },
-  { q: "Do you cover mice too?", a: answer("platinum", "Does it cover mice?") },
+  { q: "Do you cover mice too?", a: answer("rat", "Does it cover mice?") },
   { q: "Do you offer same day service?", a: answer("rat", "Do you offer same day service?") },
 ];
 

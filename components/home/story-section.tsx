@@ -23,7 +23,7 @@ export async function StorySection() {
           </h2>
           {/* TODO(owner): Confirm founder name and family history, then make this specific. */}
           <p className="mt-5 max-w-xl text-lg text-cream/85">
-            It started in Lakeland in 1959 with one truck and a simple rule: do the job right and treat people like
+            It started in Bartow in 1959 with one truck and a simple rule: do the job right and treat people like
             neighbors. We are still family owned, and we still answer our own phone.
           </p>
           <Link

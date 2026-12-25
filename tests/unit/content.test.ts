@@ -142,6 +142,18 @@ describe("bed bugs (not offered right now)", () => {
   });
 });
 
+describe("rodent control (owner, December 2026)", () => {
+  const service = services.find((s) => s.slug === "rodent-control")!;
+
+  it("never lists sealing as included", () => {
+    expect([...service.highlights, ...service.bullets].filter((b) => /seal/i.test(b))).toEqual([]);
+  });
+
+  it("covers mice in the rat control price", () => {
+    expect(allPrices.find((p) => p.id === "rat")?.pests).toEqual(["rats", "mice"]);
+  });
+});
+
 describe("Lakeland pages", () => {
   it("leave out pests the owner does not want mentioned", () => {
     expect(JSON.stringify({ ...lakeland })).not.toMatch(/bed.?bug|raccoon|squirrel/i);

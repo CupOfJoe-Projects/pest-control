@@ -15,9 +15,9 @@ export const areas: Area[] = [
   {
     slug: "lakeland",
     name: "Lakeland",
-    blurb: "Where it all started in 1959.",
+    blurb: "We have served Lakeland since 1959.",
     intro: [
-      "McDonald Exterminators started in Lakeland in 1959. We are still family owned, and we have been treating homes here ever since.",
+      "Our shop is in Bartow, and we have been taking care of Lakeland homes since we opened in 1959. We are still family owned.",
       "Tell us what you are seeing and a real person will talk it through with you. Call before 2 PM and we can come out the same day.",
     ],
     pests: ["rats", "cockroaches", "ants", "mosquitoes"],

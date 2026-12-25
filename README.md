@@ -199,11 +199,11 @@ Every item below is marked with a `TODO(owner)` comment in the code.
 - [x] Years with the company: not shown (owner, November 2026)
 - [x] Call back time: 15 minutes in office hours (`CALLBACK_MINUTES`)
 - [x] Starting prices (`content/pricing.ts`, `/pricing`, plan cards, cost FAQ)
-- [ ] Open pricing questions marked TODO in `content/pricing.ts` (one time scope, bundle startup charge, Platinum mouse coverage, what the $45/month plans cover, fire ant terms)
+- [ ] Open pricing questions marked TODO in `content/pricing.ts` (one time scope, bundle startup charge, what the $45/month plans cover, fire ant terms)
 - [x] GoHighLevel API token and Location ID for quote delivery (`GHL_CONTACT_FORM_API_KEY`, `GHL_LOCATION_ID`, set in Vercel)
 - [ ] GHL workflow on the `website lead` tag (team and customer texts)
 - [x] Hero availability card (`HERO_AVAILABILITY`, now their same day policy)
 - [x] Pet and family safe claim (from the old site)
 - [x] Privacy policy and terms (carried over from the old site)
-- [ ] Lakeland or Bartow as the founding city (old site says both; `foundingCity`)
+- [x] Founding city: Bartow (owner, December 2026; `foundingCity`)
 - [x] Working text line: "Text us" buttons text `site.textNumber` (863-457-2734, the GoHighLevel texting number) with a message filled in; computers get a QR code. Confirm that number is text enabled in GoHighLevel.
