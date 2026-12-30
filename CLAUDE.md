@@ -17,7 +17,7 @@ Most requests come from **someone who is not a developer**: the business owner o
 
 1. **Never bypass the tests.** No `--no-verify`, no deleting or loosening a test just to get a push through. If a test fails, either the edit is wrong or the rule the test guards has really changed. In the second case, confirm with the person first, then update the test and say so.
 2. **One time prices only.** The owner's rule: no monthly fees, no "/mo", anywhere. `tests/unit/content.test.ts` enforces it.
-3. **Copy style:** read `BRAND_VOICE.md` before writing or editing any visible text. Short and plain. No em dashes or en dashes, no hyphens in visible text (write "family owned", "same day", "one time"). Never "comprehensive", "cutting edge", "solutions", or "elevate".
+3. **Copy style:** read `BRAND_VOICE.md` before writing or editing any visible text. Short and plain. No em dashes or en dashes, no hyphens in visible text (write "family owned", "same day", "one time"). Never "comprehensive", "cutting edge", "solutions", or "elevate". **Writing an article or blog post? Read `ARTICLE_GUIDE.md` first** and follow its steps in order: research, outline, draft, checks.
 4. **Reviews are real and word for word** (`content/reviews.ts`). Never write or edit a review.
 5. **Secrets stay secret.** `.env.local` is gitignored; never commit it, print it, or paste a key into chat or code. The GoHighLevel key (`GHL_CONTACT_FORM_API_KEY`, scopes contacts.readonly + contacts.write) is read only on the server in `lib/ghl.ts`; never give it a `NEXT_PUBLIC_` prefix or reference it from a client component.
 6. **Only production is indexed.** `IS_DEMO` in `content/site.ts` is true everywhere except the Vercel production deployment (`VERCEL_ENV` is `production`). Previews and local builds tell search engines to stay away; production allows them and lists every page in the sitemap. Do not hard code it.
@@ -51,6 +51,7 @@ All copy and business data is in typed files under `content/`. There is no CMS. 
 | Change a coupon price, its questions, or add a coupon | `content/pricing.ts`. Each coupon needs a headline amount, a description, and at least one question. `pests` and `services` decide which pest and service pages also show it. |
 | Change the intro offer ("$50 off") | `OFFER` and `SHOW_OFFER` in `content/site.ts` |
 | Add or edit an FAQ | `content/faq.ts` (site wide) or the `faqs` on a coupon in `content/pricing.ts` |
+| Research, write or edit an SEO article or blog post | Follow `ARTICLE_GUIDE.md`. It has the research steps, the AI giveaways to avoid, the final checks and the list of next articles. |
 | Add a press feature or award | `content/press.ts`. Newest first. Put the image in `public/images/` and import it at the top of the file. |
 | Edit a town page or add a town | `content/areas.ts`. `pests` must use slugs that exist in `content/pests.ts`; `coords` is latitude, longitude. |
 | Edit either Lakeland page, or add a finished rodent job in Lakeland | `content/lakeland.ts` (opening paragraphs of the main one: `content/areas.ts`). The jobs section on `/areas/lakeland/rodent-control` stays hidden until `lakelandRodentJobs` has a real job in it. Lakeland does not use the shared town template: its pages are in `app/areas/lakeland/`. |
@@ -116,4 +117,4 @@ Browser test failures save a trace: `npx playwright show-trace test-results/<tes
 
 ## Open items
 
-The owner's open questions are tracked under "Confirm with owner" in `README.md` and as `TODO(owner)` comments in the code. Planned next: SEO blog posts under the press page (`/press/<slug>`) and real photos in place of the AI demo images.
+The owner's open questions are tracked under "Confirm with owner" in `README.md` and as `TODO(owner)` comments in the code. Planned next: SEO blog posts under the press page (`/press/<slug>`, written with `ARTICLE_GUIDE.md`) and real photos in place of the AI demo images.

@@ -59,7 +59,7 @@ All copy lives in typed files under `/content`. There is no CMS.
 
 Pages for every service, pest, and area are generated from these files with `generateStaticParams`. Add an entry and the page and links appear automatically (and the sitemap entry on production).
 
-**Copy rules** (the full voice guide is `BRAND_VOICE.md`): short and plain, no em dashes, no hyphens in visible copy (write "family owned", "same day"), no "comprehensive", "cutting edge", "solutions", or "elevate".
+**Copy rules** (the full voice guide is `BRAND_VOICE.md`, and articles also follow `ARTICLE_GUIDE.md`): short and plain, no em dashes, no hyphens in visible copy (write "family owned", "same day"), no "comprehensive", "cutting edge", "solutions", or "elevate".
 
 ### Flags (`content/site.ts`)
 

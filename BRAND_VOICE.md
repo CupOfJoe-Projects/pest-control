@@ -1,5 +1,7 @@
 # McDonald Exterminators brand voice
 
+For articles and blog posts, also follow `ARTICLE_GUIDE.md`.
+
 Status: first draft, December 2026. The questions at the bottom are for the owner.
 
 ## Who is talking
