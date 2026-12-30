@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Award, Newspaper } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, BookOpen, Newspaper } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
 import { Section, SectionHeading } from "@/components/site/section";
 import { CtaBlock } from "@/components/site/cta-block";
@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  topic: "Press",
+  topic: "Blog and Press",
   description:
     "Articles from our techs on pests and prices in Polk County, plus our VoyageTampa interview and Best Pest Control Company in Bartow award.",
   path: "/press",
@@ -22,14 +22,32 @@ export default function PressPage() {
     <>
       <PageHeader
         crumbs={[{ label: "Press" }]}
-        eyebrow="Press"
-        title="McDonald Exterminators in the news"
-        intro={<p>Stories and awards about our team, and advice from the people who do the work.</p>}
+        title="Blog and press"
+        intro={
+          <>
+            <p>Advice from the people who do the work, plus stories and awards about our team.</p>
+            <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-3">
+              {[
+                { href: "#blog", label: "Blog", icon: BookOpen },
+                { href: "#press", label: "Press", icon: Newspaper },
+              ].map(({ href, label, icon: Icon }) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-lg border-2 border-green px-6 text-lg font-semibold text-green transition hover:bg-green hover:text-cream"
+                >
+                  <Icon aria-hidden="true" className="size-5" />
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </>
+        }
         showCtas={false}
       />
 
-      <Section labelledBy="articles-title" className="bg-white">
-        <SectionHeading id="articles-title" title="From our techs" />
+      <Section id="blog" labelledBy="articles-title" className="scroll-mt-20 bg-white py-12 md:py-16">
+        <SectionHeading id="articles-title" title="Blog" />
         <ul className="mt-8 grid gap-6 md:grid-cols-2">
           {articles.map((a) => (
             <li key={a.slug} className="md:only:col-span-2">
@@ -64,8 +82,8 @@ export default function PressPage() {
         </ul>
       </Section>
 
-      <Section labelledBy="press-list-title" className="bg-cream">
-        <SectionHeading id="press-list-title" title="Press coverage and awards" />
+      <Section id="press" labelledBy="press-list-title" className="scroll-mt-20 bg-cream">
+        <SectionHeading id="press-list-title" title="Press" />
         <ul className="mt-8 space-y-8">
           {pressItems.map((item) => {
             const KindIcon = item.kind === "award" ? Award : Newspaper;

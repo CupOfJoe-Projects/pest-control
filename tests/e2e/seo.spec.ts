@@ -81,6 +81,13 @@ test("pest, service, and town pages have service and breadcrumb structured data"
   }
 });
 
+test("the press page shows every article under Blog", async ({ request }) => {
+  const html = await (await request.get("/press")).text();
+  expect(html).toContain('href="#blog"');
+  const blog = html.slice(html.indexOf('id="blog"'), html.indexOf('id="press"'));
+  for (const a of articles) expect(blog).toContain(`href="/press/${a.slug}"`);
+});
+
 test("articles have article data and their own share image", async ({ request }) => {
   expect(articles.length).toBeGreaterThan(0);
   for (const a of articles) {

@@ -1,5 +1,4 @@
 import type { StaticImageData } from "next/image";
-import type { IconName } from "@/components/icons";
 import { priceItems, type PriceItem } from "./pricing";
 import { SHOW_TERMITES } from "./site";
 
@@ -26,12 +25,17 @@ export const LAKELAND_RODENT_PATH = "/areas/lakeland/rodent-control";
 // /areas/lakeland
 // ---------------------------------------------------------------------------
 
+/** Search titles for the two pages. The price takes the spot of the company name, which Google shows above the title anyway. */
+export const lakelandTitle = `Pest Control in Lakeland, FL | Local Exterminator From ${price("quarterly").headline.amount}`;
+export const lakelandRodentTitle = `Rodent Control in Lakeland, FL | Rat Removal From ${price("rat").headline.amount}`;
+
 /** The Google listing for /areas/lakeland. Leads with prices, since most competitors do not show any. */
 export const lakelandDescription = `Local exterminator serving Lakeland since 1959. Pest control from ${price("quarterly").headline.amount}, rat control from ${price("rat").headline.amount}. Call before 2 PM for same day service. 863-533-1294.`;
 
 export type LocalService = {
   name: string;
-  icon: IconName;
+  /** The pest page whose photo goes on the card. A service with no pest gets the plain green card. */
+  pest?: string;
   text: string;
   /** Coupons whose price is shown on the card. */
   prices: PriceItem[];
@@ -41,7 +45,7 @@ export type LocalService = {
 export const lakelandServices: LocalService[] = [
   {
     name: "Rats and mice",
-    icon: "rat",
+    pest: "rats",
     text: "Noise over the bedroom ceiling after dark is usually roof rats. We find the way in, set traps and bait, and come back to check.",
     prices: [price("rat")],
     links: [{ label: "Rodent control in Lakeland", href: LAKELAND_RODENT_PATH }],
@@ -50,7 +54,7 @@ export const lakelandServices: LocalService[] = [
     ? [
         {
           name: "Termites",
-          icon: "termite" as const,
+          pest: "termites",
           text: "Wings on the windowsill in spring are worth a phone call. We check for mud tubes and damaged wood and show you what we find.",
           prices: [price("termite")],
           links: [{ label: "Termite control", href: "/services/termite-control" }],
@@ -59,63 +63,62 @@ export const lakelandServices: LocalService[] = [
     : []),
   {
     name: "Roaches",
-    icon: "cockroach",
+    pest: "cockroaches",
     text: "A big palmetto bug in the bathroom probably wandered in from the yard. Small tan ones in the kitchen are German roaches, and that treatment includes two follow ups.",
     prices: [price("german-roach"), price("quarterly")],
     links: [{ label: "Roach control", href: "/pests/cockroaches" }],
   },
   {
     name: "Ants and fire ants",
-    icon: "ant",
+    pest: "ants",
     text: "Sugar ants on the counter are part of our regular pest service. Fire ants are a yard job, priced by the size of the area.",
     prices: [price("quarterly"), price("fire-ant")],
     links: [{ label: "Ant control", href: "/pests/ants" }],
   },
   {
     name: "Mosquitoes",
-    icon: "mosquito",
+    pest: "mosquitoes",
     text: "They sit out the heat in shrubs and shade, so that is where we treat. We also walk the yard for standing water.",
     prices: [price("mosquito")],
     links: [{ label: "Mosquito control", href: "/services/mosquito-control" }],
   },
   {
     name: "Fleas",
-    icon: "flea",
+    pest: "fleas",
     text: "Tell us where the dog sleeps and where you are getting bitten. We treat those spots and skip the ones that do not need it.",
     prices: [price("flea")],
     links: [{ label: "Flea control", href: "/pests/fleas" }],
   },
   {
     name: "Spiders",
-    icon: "spider",
+    pest: "spiders",
     text: "Most spiders on the porch are there for the bugs around the light. If you think you have a widow, leave it alone and call.",
     prices: [price("quarterly")],
     links: [{ label: "Spider control", href: "/pests/spiders" }],
   },
   {
     name: "Gophers",
-    icon: "gopher",
+    pest: "gophers",
     text: "Fan shaped piles of loose dirt mean a gopher is feeding underneath. You pay once and the active areas are covered for a full year.",
     prices: [price("gopher")],
     links: [{ label: "Gopher control", href: "/pests/gophers" }],
   },
   {
     name: "Bats",
-    icon: "bat",
+    pest: "bats",
     text: "Florida protects bats, so do not seal the hole while they are inside. We will come look for free and tell you what the law allows right now.",
     prices: [price("bat")],
     links: [{ label: "Bat control", href: "/pests/bats" }],
   },
   {
     name: "Bees and yellow jackets",
-    icon: "bug",
+    pest: "specialty-bugs",
     text: "Watch where they fly in and out, from a distance. We confirm your price once we see how to reach the nest.",
     prices: [price("bee"), price("yellow-jacket")],
     links: [{ label: "Bees, wasps, and other bugs", href: "/pests/specialty-bugs" }],
   },
   {
     name: "Commercial and rental property",
-    icon: "building",
     text: "We work around your hours, and we handle move outs and tenant calls for rentals. You get a written report for every visit.",
     prices: [price("commercial")],
     links: [

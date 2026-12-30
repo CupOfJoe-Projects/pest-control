@@ -20,7 +20,7 @@ export function pageMetadata({
   image,
   article,
   ...name
-}: ({ topic: string } | { /** The whole title, skipping the pattern. Homepage and articles. */ fullTitle: string }) & {
+}: ({ topic: string } | { /** The whole title, skipping the pattern. For titles written to fit on their own: homepage, Lakeland pages, articles. */ fullTitle: string }) & {
   description: string;
   path: string;
   /** Picture for shared links. Leave out to use the site wide one. */

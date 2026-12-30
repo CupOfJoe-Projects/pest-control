@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Icon } from "@/components/icons";
 import { AreaMap } from "@/components/site/area-map";
 import { Faq } from "@/components/site/faq";
 import { PageHeader } from "@/components/site/page-header";
@@ -9,8 +9,9 @@ import { QuoteSection } from "@/components/site/quote-form";
 import { ReviewStrip } from "@/components/site/review-strip";
 import { Section, SectionHeading } from "@/components/site/section";
 import { getArea } from "@/content/areas";
-import { lakelandDescription, lakelandFaqs, lakelandHomes, lakelandPrices, lakelandServices } from "@/content/lakeland";
-import { scope } from "@/lib/pest-costs";
+import { lakelandDescription, lakelandFaqs, lakelandHomes, lakelandPrices, lakelandServices, lakelandTitle, type LocalService } from "@/content/lakeland";
+import { pestDetails, type PestPhoto } from "@/content/pest-details";
+import { scope, shortPrice } from "@/lib/pest-costs";
 import { JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
 const area = getArea("lakeland")!;
@@ -21,7 +22,7 @@ const path = "/areas/lakeland";
 // Every price on the page, once each, for the structured data.
 const shownPrices = [...new Set([...lakelandPrices, ...lakelandServices.flatMap((s) => s.prices)])];
 
-export const metadata = pageMetadata({ topic, description, path });
+export const metadata = pageMetadata({ fullTitle: lakelandTitle, description, path });
 
 export default function LakelandPage() {
   return (
@@ -47,44 +48,10 @@ export default function LakelandPage() {
 
       <Section labelledBy="local-services-title">
         <SectionHeading id="local-services-title" title="Lakeland exterminator services" />
-        <ul className="mt-8 grid gap-4 md:grid-cols-2">
-          {lakelandServices.map((s) => (
-            <li key={s.name} className="flex flex-col rounded-lg border border-line bg-white p-6 md:last:odd:col-span-2">
-              <div className="flex items-center gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-green text-cream">
-                  <Icon name={s.icon} className="size-6" />
-                </span>
-                <h3 className="text-2xl font-extrabold text-ink">{s.name}</h3>
-              </div>
-              <p className="mt-4 text-lg text-ink/85">{s.text}</p>
-              <ul className="mt-4 mb-5 space-y-1">
-                {s.prices.map((item) => (
-                  <li key={item.id} className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="font-heading text-xl font-extrabold text-green tabular-nums">
-                      {item.headline.prefix && `${item.headline.prefix} `}
-                      {item.headline.amount}
-                    </span>
-                    <span className="text-muted-ink">
-                      {item.name}
-                      {scope(item.headline.label)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-auto flex flex-wrap gap-x-6 gap-y-2">
-                {s.links.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    className="inline-flex min-h-11 items-center gap-1 font-semibold text-green underline underline-offset-4"
-                  >
-                    {l.label}
-                    <ArrowRight aria-hidden="true" className="size-4" />
-                  </Link>
-                ))}
-              </p>
-            </li>
-          ))}
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          {lakelandServices.map((s) =>
+            s.pest ? <PestCard key={s.name} service={s} photo={pestDetails[s.pest].photo} /> : <PlainCard key={s.name} service={s} />,
+          )}
         </ul>
       </Section>
 
@@ -127,5 +94,66 @@ export default function LakelandPage() {
       <Faq title="Lakeland questions" items={lakelandFaqs} />
       <QuoteSection />
     </>
+  );
+}
+
+/** One price for the small phone card. With two coupons it is "From" and the lower one, so neither pest is underquoted. */
+function phonePrice({ prices }: LocalService) {
+  if (prices.length === 1) return shortPrice(prices[0]);
+  const dollars = prices.map((p) => Number(p.headline.amount.replace(/[^0-9.]/g, "")));
+  return `From $${Math.min(...dollars)}`;
+}
+
+/** Photo card. The link covers the whole card. Phones show two across, so the text and price names wait for wider screens. */
+function PestCard({ service, photo }: { service: LocalService; photo: PestPhoto }) {
+  const [link] = service.links;
+  return (
+    <li className="group relative flex flex-col overflow-hidden rounded-lg border border-line bg-white transition hover:border-green/40 hover:shadow-md">
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        sizes="(min-width: 1024px) 24rem, 50vw"
+        placeholder="blur"
+        className="aspect-[4/3] w-full object-cover"
+      />
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
+        <h3 className="text-lg leading-tight font-bold text-ink sm:text-2xl">{service.name}</h3>
+        <p className="mt-2 hidden text-ink/85 sm:block">{service.text}</p>
+        <p className="mt-1 font-semibold text-green sm:hidden">{phonePrice(service)}</p>
+        <ul className="mt-3 mb-3 hidden space-y-1 sm:block">
+          {service.prices.map((item) => (
+            <li key={item.id} className="text-muted-ink">
+              <span className="font-bold text-green tabular-nums">{shortPrice(item)}</span>
+              {item.headline.amount !== "FREE" && ` ${item.name}${scope(item.headline.label)}`}
+            </li>
+          ))}
+        </ul>
+        <Link
+          href={link.href}
+          className="mt-auto pt-2 text-sm font-semibold text-green underline underline-offset-4 after:absolute after:inset-0 sm:text-base"
+        >
+          {link.label}
+        </Link>
+      </div>
+    </li>
+  );
+}
+
+/** Work that is not about one pest, so there is no photo. Fills the rest of the last row. */
+function PlainCard({ service }: { service: LocalService }) {
+  return (
+    <li className="col-span-2 flex flex-col justify-center rounded-lg bg-green p-6 text-cream sm:p-8">
+      <h3 className="text-2xl font-bold sm:text-3xl">{service.name}</h3>
+      <p className="mt-3 text-lg text-cream/90">{service.text}</p>
+      <p className="mt-3 text-lg font-bold">{service.prices.map(shortPrice).join(", ")}</p>
+      <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+        {service.links.map((l) => (
+          <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center gap-1 font-semibold underline underline-offset-4">
+            {l.label}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        ))}
+      </p>
+    </li>
   );
 }

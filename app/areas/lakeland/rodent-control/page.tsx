@@ -19,8 +19,7 @@ import {
   rodentKinds,
   rodentSigns,
   rodentSource,
-  rodentSteps,
-} from "@/content/lakeland";
+  rodentSteps, lakelandRodentTitle } from "@/content/lakeland";
 import { pestDetails } from "@/content/pest-details";
 import { JsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
 
@@ -30,7 +29,7 @@ const description =
 const { photo, scene } = pestDetails.rats;
 
 export const metadata = pageMetadata({
-  topic,
+  fullTitle: lakelandRodentTitle,
   description,
   path: LAKELAND_RODENT_PATH,
   image: { src: photo.src.src, width: photo.src.width, height: photo.src.height, alt: photo.alt },

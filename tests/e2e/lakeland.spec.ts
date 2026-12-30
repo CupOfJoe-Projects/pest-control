@@ -6,7 +6,7 @@ const RODENT = "/areas/lakeland/rodent-control";
 
 test("the rodent page has its title, canonical, and Lakeland service data", async ({ request }) => {
   const html = await (await request.get(RODENT)).text();
-  expect(html).toContain("<title>Rodent Control in Lakeland, FL | McDonald Exterminators</title>");
+  expect(html).toContain("<title>Rodent Control in Lakeland, FL | Rat Removal From $299</title>");
   expect(html).toMatch(new RegExp(`<link rel="canonical" href="[^"]*${RODENT}"`));
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const service = blocks.find((b) => b["@type"] === "Service");

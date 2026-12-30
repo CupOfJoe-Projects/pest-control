@@ -6,6 +6,7 @@ import { CtaBlock } from "@/components/site/cta-block";
 import { pestDetails } from "@/content/pest-details";
 import { pests } from "@/content/pests";
 import { pricesForPest } from "@/content/pricing";
+import { shortPrice } from "@/lib/pest-costs";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -17,10 +18,8 @@ export const metadata = pageMetadata({
 
 /** "From $199" or "Free quote", from the pest's first coupon. */
 function priceLabel(slug: string) {
-  const headline = pricesForPest(slug)[0]?.headline;
-  if (!headline) return "Free quote";
-  if (headline.amount === "FREE") return `Free ${headline.label.split(" ").pop()}`;
-  return [headline.prefix, headline.amount].filter(Boolean).join(" ");
+  const [first] = pricesForPest(slug);
+  return first ? shortPrice(first) : "Free quote";
 }
 
 export default function PestsPage() {

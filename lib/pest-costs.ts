@@ -1,5 +1,5 @@
 import type { Pest } from "@/content/pests";
-import { pricesForPest } from "@/content/pricing";
+import { pricesForPest, type PriceItem } from "@/content/pricing";
 
 /** The part of a coupon label that changes what the price covers. */
 export function scope(label: string) {
@@ -30,4 +30,10 @@ export function costFaq(pest: Pest) {
     })
     .join(" ");
   return { q, a: `${list} You will know your exact price before we treat anything. No monthly fees and no contract.` };
+}
+
+/** A coupon price in a few words for a small card: "From $199" or "Free inspection". */
+export function shortPrice({ headline }: PriceItem) {
+  if (headline.amount === "FREE") return `Free ${headline.label.split(" ").pop()?.toLowerCase()}`;
+  return [headline.prefix, headline.amount].filter(Boolean).join(" ");
 }
