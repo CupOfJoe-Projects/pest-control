@@ -5,6 +5,8 @@
  * broken phone number.
  */
 import { describe, expect, it } from "vitest";
+import { articles } from "@/content/articles";
+import { team } from "@/content/team";
 import { areas } from "@/content/areas";
 import * as lakeland from "@/content/lakeland";
 import { pests } from "@/content/pests";
@@ -58,6 +60,7 @@ describe.each([
   ["pests", pests.map((p) => p.slug)],
   ["services", services.map((s) => s.slug)],
   ["coupons", allPrices.map((p) => p.id)],
+  ["articles", articles.map((a) => a.slug)],
   ["press items", pressItems.map((p) => p.id)],
 ])("%s", (_, slugs) => {
   it("have unique, URL safe slugs", () => {
@@ -115,15 +118,32 @@ describe("pest pages", () => {
   });
 });
 
+describe("articles", () => {
+  it.each(articles.map((a) => [a.slug, a] as const))("%s has search tags that fit, a real author, and dates", (_, a) => {
+    expect(a.title.length, "title is short enough to show in Google").toBeLessThanOrEqual(60);
+    expect(a.description.length, "search description").toBeLessThanOrEqual(155);
+    expect(team.map((t) => t.name)).toContain(a.author);
+    expect(a.published).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(a.photo.alt.trim()).not.toBe("");
+    expect(a.shareImage.alt.trim()).not.toBe("");
+  });
+
+  it("have no bold text and no bullets that start with a label (ARTICLE_GUIDE.md)", () => {
+    expect(JSON.stringify(articles)).not.toMatch(/\*\*/);
+    for (const a of articles)
+      for (const b of a.body) if (b.type === "list") for (const item of b.items) expect(item).not.toMatch(/^[^.?]{1,30}:/);
+  });
+});
+
 describe("copy style", () => {
   /** Every sentence in the content files, without links, slugs, and image paths. */
   function sentences(value: unknown): string[] {
-    if (typeof value === "string") return /\s/.test(value) ? [value] : [];
+    if (typeof value === "string") return /\s/.test(value) ? [value.replace(/\]\([^)]+\)/g, "]")] : [];
     if (Array.isArray(value)) return value.flatMap(sentences);
     if (value && typeof value === "object") return Object.values(value).flatMap(sentences);
     return [];
   }
-  const copy = sentences([pests, pestDetails, services, priceGroups, PRICE_NOTE, faqs, areas, { ...lakeland }, pests.map(costFaq)]);
+  const copy = sentences([pests, pestDetails, services, priceGroups, PRICE_NOTE, faqs, areas, articles, { ...lakeland }, pests.map(costFaq)]);
 
   it("has no dashes or hyphenated words (phone numbers are fine)", () => {
     const bad = copy.filter((s) => /[–—]|[a-z]-[a-z]| - /i.test(s));
@@ -138,7 +158,7 @@ describe("copy style", () => {
 describe("bed bugs (not offered right now)", () => {
   it.skipIf(SHOW_BED_BUGS)("are not mentioned anywhere on the site", () => {
     const shown = pests.map((p) => [p, pestDetails[p.slug]]);
-    expect(JSON.stringify([shown, services, priceGroups, faqs, areas, pressItems])).not.toMatch(/bed.?bug/i);
+    expect(JSON.stringify([shown, services, priceGroups, faqs, areas, articles, pressItems])).not.toMatch(/bed.?bug/i);
   });
 });
 

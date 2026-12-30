@@ -5,7 +5,7 @@ import bestOfBartow from "@/public/images/badges/best-of-bartow-2026.png";
 /**
  * Press: coverage of the company published elsewhere, and awards. Copied from
  * the Press page on the old site (mcdonaldexterminators.com/press). Newest first.
- * Our own SEO articles will be added to the press page separately.
+ * Our own articles are in content/articles.ts.
  */
 export type PressItem = {
   id: string;

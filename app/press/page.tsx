@@ -1,8 +1,10 @@
 import Image from "next/image";
-import { ArrowUpRight, Award, Newspaper } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Award, Newspaper } from "lucide-react";
 import { PageHeader } from "@/components/site/page-header";
-import { Section } from "@/components/site/section";
+import { Section, SectionHeading } from "@/components/site/section";
 import { CtaBlock } from "@/components/site/cta-block";
+import { articlePath, articles } from "@/content/articles";
 import { formatPressDate, pressItems } from "@/content/press";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -11,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   topic: "Press",
   description:
-    "McDonald Exterminators in the news: the VoyageTampa Rising Stars interview and Best Pest Control Company in Bartow for 2026.",
+    "Articles from our techs on pests and prices in Polk County, plus our VoyageTampa interview and Best Pest Control Company in Bartow award.",
   path: "/press",
 });
 
@@ -22,16 +24,50 @@ export default function PressPage() {
         crumbs={[{ label: "Press" }]}
         eyebrow="Press"
         title="McDonald Exterminators in the news"
-        intro={<p>Stories and awards about our team, published by others in Central Florida.</p>}
+        intro={<p>Stories and awards about our team, and advice from the people who do the work.</p>}
         showCtas={false}
       />
 
+      <Section labelledBy="articles-title" className="bg-white">
+        <SectionHeading id="articles-title" title="From our techs" />
+        <ul className="mt-8 grid gap-6 md:grid-cols-2">
+          {articles.map((a) => (
+            <li key={a.slug} className="md:only:col-span-2">
+              <Link
+                href={articlePath(a)}
+                className="group grid h-full overflow-hidden rounded-[20px] border border-line bg-cream transition hover:border-green sm:grid-cols-[14rem_1fr]"
+              >
+                <span className="relative aspect-[4/3] sm:aspect-auto sm:min-h-56">
+                  <Image
+                    src={a.photo.src}
+                    alt={a.photo.alt}
+                    fill
+                    sizes="(min-width: 640px) 14rem, 100vw"
+                    placeholder="blur"
+                    className="object-cover object-[80%_50%]"
+                  />
+                </span>
+                <span className="flex flex-col p-6 sm:p-8">
+                  <span className="text-sm text-muted-ink">
+                    {a.author}, <time dateTime={a.published}>{formatPressDate(a.published)}</time>
+                  </span>
+                  <h3 className="mt-2 text-2xl leading-tight font-extrabold text-ink sm:text-3xl">{a.title}</h3>
+                  <span className="mt-3 text-lg text-ink/80">{a.description}</span>
+                  <span className="mt-4 inline-flex items-center gap-1 font-semibold text-green underline-offset-4 group-hover:underline">
+                    Read the article
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <Section labelledBy="press-list-title" className="bg-cream">
-        <h2 id="press-list-title" className="sr-only">
-          Press coverage and awards
-        </h2>
-        <ul className="space-y-8">
-          {pressItems.map((item, i) => {
+        <SectionHeading id="press-list-title" title="Press coverage and awards" />
+        <ul className="mt-8 space-y-8">
+          {pressItems.map((item) => {
             const KindIcon = item.kind === "award" ? Award : Newspaper;
             const date = formatPressDate(item.date);
             return (
@@ -51,7 +87,6 @@ export default function PressPage() {
                       alt={item.image.alt}
                       sizes="(min-width: 768px) 22rem, 100vw"
                       placeholder={item.image.fit === "cover" ? "blur" : "empty"}
-                      priority={i === 0}
                       className={cn(
                         item.image.fit === "cover"
                           ? "absolute inset-0 size-full object-cover object-top"

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articlePath, articles } from "@/content/articles";
 import { IS_DEMO, site } from "@/content/site";
 import { services } from "@/content/services";
 import { pests } from "@/content/pests";
@@ -8,7 +9,7 @@ import { pestDetails } from "@/content/pest-details";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (IS_DEMO) return [];
-  const paths: { path: string; priority: number; images?: string[] }[] = [
+  const paths: { path: string; priority: number; images?: string[]; lastModified?: string }[] = [
     { path: "", priority: 1 },
     { path: "/services", priority: 0.8 },
     { path: "/pests", priority: 0.7 },
@@ -25,12 +26,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: [pestDetails[p.slug].photo, pestDetails[p.slug].scene].map((i) => `${site.url}${i.src.src}`),
     })),
+    ...articles.map((a) => ({
+      path: articlePath(a),
+      priority: 0.7,
+      lastModified: a.updated ?? a.published,
+      images: [`${site.url}${a.photo.src.src}`],
+    })),
     // /privacy and /terms are left out on purpose: nothing to rank for.
   ];
-  return paths.map(({ path, priority, images }) => ({
+  return paths.map(({ path, priority, images, lastModified }) => ({
     url: `${site.url}${path}`,
     changeFrequency: "monthly",
     priority,
+    ...(lastModified && { lastModified }),
     ...(images && { images }),
   }));
 }

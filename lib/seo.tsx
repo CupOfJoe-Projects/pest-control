@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { articlePath, type Article } from "@/content/articles";
 import { GOOGLE_RATING, site } from "@/content/site";
 import { areas } from "@/content/areas";
 import type { PriceItem } from "@/content/pricing";
@@ -17,17 +18,21 @@ export function pageMetadata({
   description,
   path,
   image,
+  article,
   ...name
-}: ({ topic: string } | { /** The whole title, skipping the pattern. Homepage only. */ fullTitle: string }) & {
+}: ({ topic: string } | { /** The whole title, skipping the pattern. Homepage and articles. */ fullTitle: string }) & {
   description: string;
   path: string;
   /** Picture for shared links. Leave out to use the site wide one. */
   image?: { src: string; width: number; height: number; alt: string };
+  /** Only for articles: who wrote it and when. */
+  article?: { author: string; published: string; updated?: string };
 }): Metadata {
   const title = "fullTitle" in name ? name.fullTitle : pageTitle(name.topic);
   return {
     title: { absolute: title },
     description,
+    ...(article && { authors: [{ name: article.author }] }),
     alternates: { canonical: path },
     openGraph: {
       title,
@@ -35,7 +40,9 @@ export function pageMetadata({
       url: path,
       siteName: site.name,
       locale: "en_US",
-      type: "website",
+      ...(article
+        ? { type: "article", publishedTime: article.published, modifiedTime: article.updated ?? article.published, authors: [article.author] }
+        : { type: "website" }),
       ...(image && { images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] }),
     },
     twitter: { card: "summary_large_image", title, description, ...(image && { images: [image.src] }) },
@@ -144,6 +151,30 @@ export function serviceJsonLd({
         url: `${site.url}${path}`,
       })),
     }),
+  };
+}
+
+/** An article: who wrote it, when, and who published it. */
+export function articleJsonLd(a: Article) {
+  const url = `${site.url}${articlePath(a)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    url,
+    mainEntityOfPage: url,
+    image: [a.shareImage.src, a.photo.src].map((i) => `${site.url}${i.src}`),
+    datePublished: a.published,
+    dateModified: a.updated ?? a.published,
+    author: { "@type": "Person", name: a.author, url: `${site.url}/about`, worksFor: { "@id": `${site.url}/#business` } },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${site.url}/#business`,
+      name: site.name,
+      url: site.url,
+      logo: { "@type": "ImageObject", url: `${site.url}/brand/logo.png` },
+    },
   };
 }
 

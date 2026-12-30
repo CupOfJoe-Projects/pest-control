@@ -2,10 +2,16 @@
  * SEO: every page must be fully rendered on the server, so search engines see
  * the content without running JavaScript. These requests do not run any JS.
  */
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { IS_DEMO, site } from "@/content/site";
 import { pests } from "@/content/pests";
 import { services } from "@/content/services";
+
+// Read as text, because this test runner cannot import the photos in that file.
+const articles = [...readFileSync("content/articles.ts", "utf8").matchAll(/^ {4}slug: "([^"]+)",\n {4}title: "([^"]+)"/gm)].map(
+  ([, slug, title]) => ({ slug, title }),
+);
 
 const pages = [
   "/",
@@ -22,6 +28,7 @@ const pages = [
   "/areas/lakeland/rodent-control",
   "/areas/winter-haven",
   ...pests.map((p) => `/pests/${p.slug}`),
+  ...articles.map((a) => `/press/${a.slug}`),
   `/services/${services[0].slug}`,
 ];
 
@@ -71,6 +78,28 @@ test("pest, service, and town pages have service and breadcrumb structured data"
     );
     expect(types, path).toEqual(expect.arrayContaining(["Service", "BreadcrumbList"]));
     if (path.startsWith("/pests/")) expect(types).toContain("FAQPage");
+  }
+});
+
+test("articles have article data and their own share image", async ({ request }) => {
+  expect(articles.length).toBeGreaterThan(0);
+  for (const a of articles) {
+    const html = await (await request.get(`/press/${a.slug}`)).text();
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const data = blocks.find((b) => b["@type"] === "Article");
+    expect(data).toMatchObject({ headline: a.title, author: { "@type": "Person" }, publisher: { name: site.name } });
+    expect(data.author.name).toBeTruthy();
+    expect(data.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(html).toContain(`<title>${a.title}</title>`);
+    expect(html).toContain('<meta property="og:type" content="article"');
+    for (const tag of ["og:image", "twitter:image"]) {
+      const url = html.match(new RegExp(`<meta (?:property|name)="${tag}" content="([^"]+)"`))?.[1];
+      expect(url, tag).toContain(a.slug);
+      const image = await request.get(new URL(url!).pathname);
+      expect((await image.body()).length, "small enough for texting apps").toBeLessThan(300_000);
+      expect(image.status()).toBe(200);
+      expect(image.headers()["content-type"]).toBe("image/jpeg");
+    }
   }
 });
 

@@ -51,7 +51,7 @@ All copy and business data is in typed files under `content/`. There is no CMS. 
 | Change a coupon price, its questions, or add a coupon | `content/pricing.ts`. Each coupon needs a headline amount, a description, and at least one question. `pests` and `services` decide which pest and service pages also show it. |
 | Change the intro offer ("$50 off") | `OFFER` and `SHOW_OFFER` in `content/site.ts` |
 | Add or edit an FAQ | `content/faq.ts` (site wide) or the `faqs` on a coupon in `content/pricing.ts` |
-| Research, write or edit an SEO article or blog post | Follow `ARTICLE_GUIDE.md`. It has the research steps, the AI giveaways to avoid, the final checks and the list of next articles. |
+| Research, write or edit an SEO article or blog post | Follow `ARTICLE_GUIDE.md`. It has the research steps, the AI giveaways to avoid, the final checks and the list of next articles. The articles themselves are in `content/articles.ts`; an entry there makes the page, card on `/press`, and sitemap entry. Share image: `scripts/make-share-image.mjs`. |
 | Add a press feature or award | `content/press.ts`. Newest first. Put the image in `public/images/` and import it at the top of the file. |
 | Edit a town page or add a town | `content/areas.ts`. `pests` must use slugs that exist in `content/pests.ts`; `coords` is latitude, longitude. |
 | Edit either Lakeland page, or add a finished rodent job in Lakeland | `content/lakeland.ts` (opening paragraphs of the main one: `content/areas.ts`). The jobs section on `/areas/lakeland/rodent-control` stays hidden until `lakelandRodentJobs` has a real job in it. Lakeland does not use the shared town template: its pages are in `app/areas/lakeland/`. |

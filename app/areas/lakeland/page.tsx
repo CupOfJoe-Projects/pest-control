@@ -116,6 +116,11 @@ export default function LakelandPage() {
             See every price and what it includes
           </Link>
         </p>
+        <p className="mt-3">
+          <Link href="/press/pest-control-cost-lakeland-fl" className="font-semibold text-green underline underline-offset-4">
+            Read what makes a Lakeland pest job cost more
+          </Link>
+        </p>
       </Section>
 
       <ReviewStrip match={["Lakeland"]} />

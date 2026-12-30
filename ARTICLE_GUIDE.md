@@ -136,10 +136,11 @@ Then show the owner the draft with a short list: what is new in it, which facts 
 
 | Search | Working title | What we can add | Still needed |
 | --- | --- | --- | --- |
-| pest control lakeland fl cost | How much does pest control cost in Lakeland, FL? | Our published prices, plus prices other local companies publish, with dates | Owner's OK to name competitors or keep them unnamed, and what makes a job cost more |
 | lakeland mosquito control | Mosquito spraying in Lakeland: what the county does for free | How to request county spraying, and when paying for a yard treatment makes sense | A tech's view of what yard treatment can and cannot do |
 
-Articles are planned under `/press/<slug>`. The article page itself is not built yet. When it is, add article text to the copy checks in `tests/unit/content.test.ts`.
+Published: `pest-control-cost-lakeland-fl` (December 30, 2026).
+
+Articles live in `content/articles.ts` and show at `/press/<slug>`. Adding an entry creates the page, the card on the press page, the sitemap entry and the Article data. Make the share image with `scripts/make-share-image.mjs`. The copy checks in `tests/unit/content.test.ts` cover them. Prices should use `price("id")` so they follow `content/pricing.ts`.
 
 ## Where these rules come from
 

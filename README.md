@@ -52,6 +52,7 @@ All copy lives in typed files under `/content`. There is no CMS.
 | `content/pricing.ts` | Coupons: one time prices, question dropdowns, and which pest and service pages show each one. Homepage coupon tabs and `/pricing` |
 | `content/plans.ts` | Plan names and price notes used by the quote form's plan field |
 | `content/press.ts` | Press features and awards on `/press` (and the About page's "In the news") |
+| `content/articles.ts` | Our own articles at `/press/<slug>` |
 | `content/team.ts` | Team members and photos |
 | `content/affiliations.ts` | "Certified. Trusted. Proven." logos from the current site |
 | `content/faq.ts` | FAQ answers, also published as `FAQPage` JSON-LD |

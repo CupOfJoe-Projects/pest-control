@@ -34,6 +34,7 @@ Nobody shows one real job with the price, explains how a wrong diagnosis changes
 | Claim | Source | Support |
 | --- | --- | --- |
 | Lawn and household pest work are separate license categories | [Florida Statutes chapter 482, 2026](https://www.flsenate.gov/Laws/Statutes/2026/Chapter482/All) | 482.021 defines "general household pest control" as pest control for any structure and "lawn and ornamental pest control" as pests of any lawn or ornamental. 482.111 says people certified in one category may not do work outside it that belongs to another. |
+| A lawn only company cannot treat inside or against the base of the house | Owner, plus the same law | Household pest work on a structure is its own category, and 482.111 bars work outside your category. The law does not name the base of the house. |
 | A fertilizer certificate does not allow pesticides | Same, 482.1562(7) | "does not authorize: (a) The application of pesticides to turf or ornamentals" |
 | Bigheaded ants get confused with termites and do no structural damage | [UF/IFAS IN712](https://ask.ifas.ufl.edu/publication/IN712) | Says they are sometimes confused with subterranean termites because of debris covered foraging tubes, and do not cause structural damage |
 | Winged ants have a narrow waist, termites a broad one | [UF/IFAS IN455](https://ask.ifas.ufl.edu/publication/IN455) | Ant and termite comparison |
@@ -43,5 +44,4 @@ Nobody shows one real job with the price, explains how a wrong diagnosis changes
 ## Left out, and why
 
 - $99 every other month. The site rule is one time prices only. Owner decides.
-- That lawn companies cannot treat against the base of the house. The law separates the categories, but we did not find that exact line in it.
 - Any claim that a treatment is safe for children or pets.
