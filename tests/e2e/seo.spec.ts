@@ -43,6 +43,10 @@ for (const path of pages) {
     expect(html).toMatch(/<meta name="description" content="[^"]{30,}"/);
     expect(html).toMatch(/<link rel="canonical" href="[^"]+"/);
     expect(html).toMatch(/<meta property="og:title"/);
+    // One picture for shared links, so a texted or posted link never shows up blank.
+    for (const tag of ["og:image", "twitter:image"]) {
+      expect(html.match(new RegExp(`<meta (?:property|name)="${tag}" content="[^"]+"`, "g")) ?? [], tag).toHaveLength(1);
+    }
     // Real text in the HTML, not an empty shell filled in by JavaScript.
     expect(html).toContain(site.phone);
 

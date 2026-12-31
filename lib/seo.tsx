@@ -14,10 +14,21 @@ export function pageTitle(topic: string) {
   return `${topic} | ${site.name} | ${site.region}`;
 }
 
+/**
+ * The site wide share picture, made by app/opengraph-image.tsx. Next.js only adds
+ * that file to the homepage once a page sets its own social tags, so every page names it.
+ */
+const defaultShareImage = {
+  src: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: `${site.name}. ${site.tagline} Pest control in Polk County since 1959.`,
+};
+
 export function pageMetadata({
   description,
   path,
-  image,
+  image = defaultShareImage,
   article,
   ...name
 }: ({ topic: string } | { /** The whole title, skipping the pattern. For titles written to fit on their own: homepage, Lakeland pages, articles. */ fullTitle: string }) & {
@@ -43,9 +54,9 @@ export function pageMetadata({
       ...(article
         ? { type: "article", publishedTime: article.published, modifiedTime: article.updated ?? article.published, authors: [article.author] }
         : { type: "website" }),
-      ...(image && { images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }] }),
+      images: [{ url: image.src, width: image.width, height: image.height, alt: image.alt }],
     },
-    twitter: { card: "summary_large_image", title, description, ...(image && { images: [image.src] }) },
+    twitter: { card: "summary_large_image", title, description, images: [image.src] },
   };
 }
 

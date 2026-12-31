@@ -25,6 +25,16 @@ describe("page metadata", () => {
   });
 });
 
+describe("share pictures", () => {
+  it("uses the site wide picture unless the page has its own", () => {
+    const base = { topic: "X", description: "D.", path: "/x" };
+    expect(pageMetadata(base).openGraph).toMatchObject({ images: [{ url: "/opengraph-image" }] });
+    expect(pageMetadata(base).twitter).toMatchObject({ images: ["/opengraph-image"] });
+    const own = pageMetadata({ ...base, image: { src: "/own.jpg", width: 1200, height: 630, alt: "Own" } });
+    expect(own.openGraph).toMatchObject({ images: [{ url: "/own.jpg" }] });
+  });
+});
+
 describe("LocalBusiness structured data", () => {
   const data = localBusinessJsonLd();
 
